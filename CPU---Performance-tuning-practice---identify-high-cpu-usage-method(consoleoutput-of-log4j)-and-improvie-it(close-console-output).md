@@ -37,7 +37,7 @@ I find below highlighted parts with the 52.394 seconds
 1. wait 26.6 seconds - black boxs - I highly suspect it has problem since wait means wasting time, and did a quick check below.
 2. log4j - 9.7 seconds - yellow - i will introduce this one most of below parts
 3. socket read - 14.796 seconds - blue - not easy to change this one, since all time is on BufferedReader.read. Skip it.
-
+![cpu_practice_jvisualvm.log4j_1st.png](https://github.com/baoyingwang/JVM_TroubleShooting/wiki/images/cpu_practice_jvisualvm.log4j_1st.png)
 
 
 1. wait 26.6 seconds - black boxs - I highly suspect it has problem since wait means wasting time, and did a quick check below.
@@ -45,7 +45,7 @@ note: wait should be taken care always. You should be clear why waiting, and whe
 here, any tool will not help you, but read source code. So, I did.
 I checked the app code. It is waiting, because of a a-sync invokation. It will wake up, once it is notified after the async is back. That means here should be ok. The time here means the external latency. 
 But DON'T STOP ANALYSIS DIRECTLY. I calculated 1)how many messages are processed during this period. 2) avg latency of the external app. I multiply #1 and #2, the result is almost same with the time here. If you cannot understand, read it again.
-
+![cpu_practice_jvisualvm.log4j_2nd.png](https://github.com/baoyingwang/JVM_TroubleShooting/wiki/images/cpu_practice_jvisualvm.log4j_2nd.png)
 
 2. log4j - 9.7 seconds - yellow - i will introduce this one most of below parts
 When I found this time, it is definitely probem. Log should not take so much time. So, I dig in.
