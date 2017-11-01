@@ -99,14 +99,15 @@ see full jstack info here: /tmp/20171023_084044_1678_1702_jstack_1280
 
 如果是本地的java进程，那么启动visualvm之后，可以直接从左侧的Local列表中找到。
 如果是远程的java进程，请确保远程进程打开了相关的端口如( -Dcom.sun.management.jmxremote.port=3333  -Dcom.sun.management.jmxremote.ssl=false  -Dcom.sun.management.jmxremote.authenticate=false -Djava.rmi.server.hostname=远端服务器ip），然后添加JMX链接 - 远端服务器ip：远端端口 (即3333， 如果-Dcom.sun.management.jmxremote.port=3333）
-
+![cpu_jvisualvm.simple.png](https://raw.githubusercontent.com/wiki/baoyingwang/JVM_TroubleShooting/images/cpu_jvisualvm.simple.png)
 
 
  
 
  
 接下来的截图，通过sample更多的package，得到更丰富的结果。
-
+![cpu_jvisualvm.setup.profile.package.png](https://raw.githubusercontent.com/wiki/baoyingwang/JVM_TroubleShooting/images/cpu_jvisualvm.setup.profile.package.png)
+![cpu_jvisualvm.setup.profile.package.output.png](https://raw.githubusercontent.com/wiki/baoyingwang/JVM_TroubleShooting/images/cpu_jvisualvm.setup.profile.package.output.png)
  
 
 
