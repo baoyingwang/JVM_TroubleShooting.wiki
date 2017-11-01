@@ -49,6 +49,9 @@ visualvm连接java 进程后，
 
 # 例子：查看哪个线程最繁忙（下面脚本可以直接复制粘贴到你的linux shell中)
 直接复制下面的几行，就可以得到高cpu的那些线程,以及一个完整的jstack输出文件
+
+	
+~~~~
 process_id=YOUR_PROCESS_ID_TO_BE_REPLACED
 tmp_jstack_file=/tmp/$(date '+%Y%m%d_%H%M%S')_$USER_$$_${process_id}_jstack_$RANDOM
 jstack ${process_id} > $tmp_jstack_file
@@ -61,8 +64,11 @@ do
 done
 echo "pid lwp user comm pcpu java_thread_info <- above columns"
 echo "see full jstack info here: $tmp_jstack_file"
+~~~~
 
 这是我的一个例子输出
+	
+~~~~
 wby@BaoyingUbuntu:~$ process_id=1702
 wby@BaoyingUbuntu:~$ ps -Leo pid,lwp,user,comm,pcpu --no-headers| grep "^[[:space:]]\+${process_id}[[:space:]]\+" | sort -k5 -r -n | head -n"${top_count:-5}" |  while read thread_line
 > do
@@ -80,6 +86,7 @@ wby@BaoyingUbuntu:~$ echo "pid lwp user comm pcpu java_thread_info <- above colu
 pid lwp user comm pcpu java_thread_info <- above columns
 wby@BaoyingUbuntu:~$ echo "see full jstack info here: $tmp_jstack_file"
 see full jstack info here: /tmp/20171023_084044_1678_1702_jstack_1280
+~~~~
 
 在上面例子输出中，我们可以看到"HPROF cpu sampling thread"占用了最多的cpu(1.0)
 1702 1709 wby java 1.0 "HPROF cpu sampling thread" #6 daemon prio=10 os_prio=0 tid=0x00007fdb70123800 nid=0x6ad runnable [0x0000000000000000]
@@ -107,6 +114,7 @@ hprof支持更多的功能和参数，详见官方链接(java8)
 
 平时工作中，我几乎从来没用使用这种方法。因为开发环境中，visualvm更合适。生产环境中，hprof是不会被使用的。
 这里列出来只是提供一个新的思路。
+~~~~
 --------
 THREAD START (obj=50000437, id = 200004, name="RMI TCP Accept-0", group="system")
 THREAD START (obj=50000437, id = 200005, name="RMI TCP Accept-3333", group="system")
@@ -264,3 +272,4 @@ rank   self  accum   count trace method
   23  0.12% 99.88%       1 300638 sun.management.ConnectorAddressLink.exportRemote
   24  0.12% 100.00%       1 300669 java.util.logging.LogManager$LoggerContext.requiresDefaultLoggers
 CPU SAMPLES END
+~~~~
