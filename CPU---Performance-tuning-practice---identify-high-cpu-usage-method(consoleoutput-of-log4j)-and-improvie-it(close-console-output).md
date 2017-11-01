@@ -42,8 +42,9 @@ I find below highlighted parts with the 52.394 seconds
 
 
 1. wait 26.6 seconds - black boxs - I highly suspect it has problem since wait means wasting time, and did a quick check below.
-note: wait should be taken care always. You should be clear why waiting, and whether possible performance bottleneck
+* note: wait should be taken care always. You should be clear why waiting, and whether possible performance bottleneck
 here, any tool will not help you, but read source code. So, I did.
+
 I checked the app code. It is waiting, because of a a-sync invokation. It will wake up, once it is notified after the async is back. That means here should be ok. The time here means the external latency. 
 But DON'T STOP ANALYSIS DIRECTLY. I calculated 1)how many messages are processed during this period. 2) avg latency of the external app. I multiply #1 and #2, the result is almost same with the time here. If you cannot understand, read it again.
 ![cpu_practice_jvisualvm.log4j_2nd.png](https://github.com/baoyingwang/JVM_TroubleShooting/wiki/images/cpu_practice_jvisualvm.log4j_2nd.png)
@@ -52,12 +53,12 @@ But DON'T STOP ANALYSIS DIRECTLY. I calculated 1)how many messages are processed
 When I found this time, it is definitely probem. Log should not take so much time. So, I dig in.
 As we can see, all time is on flush(). Why so many time on flush? Several possible reason 1) the buffer is full because of big message 2) enforced flush on each log
 
-1) the buffer is full because of big message 
+* the buffer is full because of big message 
 I checked related log file, and found the message is very small. And as I know, the log4j default buffersize is 8096. It will flush after many messages.
 So, I believe it is not the problem of big message.
 note: I have the experience to study log4j buffer with many detail including how OS IO works on buffer/flush, and did sharing. So, I can quickly identify the root cause. That is an enhancement on another application. Your previous experience/summary will help you.
 
-2) enforced flush on each log
+* enforced flush on each log
 I suspect it is because of the flush on the application standard output/console. This app will startup a windows console.
 I am almost sure it is the problem. So, I try to remove std out on log4j.
 note: I suspect the sdtout, because I read a book<understanding computer system, ..> 2 years ago, which mentioned that the standard C IO library/stream will flush each line for console output. So, I suspect, it is related with this issue. You should try to read the good books about OS, and understand related topics. It will help you later.
@@ -65,7 +66,7 @@ note: I suspect the sdtout, because I read a book<understanding computer system,
 Then, I removed the stdout from log4j configuration, and test again.
 The perfomrance improve 15% overall. We could calculate it roughly from above screenshot (9.7 / 52 ) = 20%
 Get another jvisulvm,  I cannot see the Category.info line anymore. I suspect it is too fast, and the sampler cannot catch it at all!!
-note: GUESS work sometime helps. If you know about what's sampler, you could give reasonable guess.
+* note: GUESS work sometime helps. If you know about what's sampler, you could give reasonable guess.
 
 
 
