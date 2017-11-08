@@ -1,75 +1,86 @@
+github - https://github.com/baoyingwang/JVM_TroubleShooting/wiki/CPU---01_Java%E8%BF%9B%E7%A8%8B%E9%AB%98CPU%E4%BD%BF%E7%94%A8%E8%B0%83%E6%9F%A5%E6%96%B9%E6%B3%95%E7%AE%80%E4%BB%8B
+简书  http://www.jianshu.com/p/7c9517e29072
 
-# 介绍
+
+
+
+
+## 介绍
 关于java进程占用cpu问题，一般都是想知道
 1. 哪个(些)线程使用了更多的cpu
 2. 哪个(些)方法使用了更多的cpu
 
-本文给出一个非常简要的介绍，具体使用请参考相关文档。 我觉得这些方法简单实用，已经帮助我解决过几次问题(产品环境过慢，性能调优)，希望对你也有帮助。
+本文给出一个非常简要的介绍并给出了各个方法的使用例子，更深入使用可参考相关文档。 我觉得这些方法简单实用，已经帮助我解决过几次问题(产品环境过慢，性能调优)，希望对你也有帮助。
+## 简要总结
+|目标|解决方式|说明|适用于|
+|-|-|-|-|
+| 哪个(些)线程占用了很多的cpu | Step 1. 通过ps命令得到jvm的各个线程的cpu使用率（并排序) <br> Step 2. 通过jstack的输出，找到这个线程(Step1中各个线程都有线程号) <br> 注意：Step1(ps)中线程号为10进制，Step2(jstack)中为16进制。人肉转换的话，可以使用在线工具 http://www.binaryhexconverter.com/hex-to-decimal-converter， 或者 printf "%x\n" decimalNumber 来获得16进制  | 本方法非常实用，而且被讨论过很多次（如,杨彪 一次线上游戏卡死的解决历程 2017， http://www.boxjar.com/using-top-and-jstack-to-find-the-java-thread-that-is-hogging-the-cpu/ 2013）。建议直接使用现成脚本(譬如：https://github.com/robertleepeak/wizard-scripts/blob/master/show-busiest-java-threads 知名架构师李艳鹏的github）. <br>本方法非常适用于生产环境出现的cpu使用过高导致程序缓慢的问题。<br>下面的例子中也提供了一个可以直接复制/粘贴使用的例子。 | 产品环境 <br> 开发/测试环境 |   
+|哪个(些)方法占用了很多的cpu - via jvisualvm|visualvm连接java 进程后 <br> 1. 点击Sample 标签<br>2. 开始你的测试，然后马上点击cpu按钮<br> 3. cpu占用测试结束后，点击 Stop <br>4. 点击Snapshot暂存结果 <br>5. 观察分析Snapshot结果<br>6. Snapshot结果可以保存|下面例子中，提供了截屏。使用方式比较简单直接。<br>另外：visualvm还支持使用类似的方式查看内存在检测期间的分配情况| ONLY 开发/测试环境 <br> 因为一般不允许通过visualvm连接产品环境。 |
+|哪个(些)方法占用了很多的cpu - via hprof | [官方链接(java8)](https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/tooldescr008.html) |添加-agentlib:hprof=cpu=samples到你的java进程启动脚本中，开始测试。测试结束后，关闭java进程。java进程退出后，在当前目录形成一个文件java.hprof.txt。这个文件中，包含了cpu使用方法排名。<br>本文会提供一个例子输出供参考。<br> 该输出并没有visualvm信息丰富、直观。只有在visualvm无法使用，或者必须background执行的时候，才推荐使用。  | None<br> 平时工作中，我几乎从来没用使用这种方法。因为开发环境中，visualvm更合适。生产环境中，hprof是不会被使用的。<br>这里列出来只是提供一个新的思路。|
+note: https://www.tablesgenerator.com/markdown_tables# could help to generate markdown table
+note: for newline in markdown table, you have to input <br>
 
-# 简要总结
+## 特别例子 - 线程 thread.sleep, or readBytes from console，但是仍然CPU很高
 
-## 哪个(些)线程占用了很多的cpu
-Step 1. 通过ps命令得到jvm的各个线程的cpu使用率（并排序)
-Step 2. 通过jstack的输出，找到这个线程(Step1中各个线程都有线程号)
+E.g. High CPU while read lines from console: http://www.jianshu.com/p/4a6fe6c82311
+E.g. 微信群中，有人提出在一台测试Tomcat(没有任何load)，但是cpu仍使用了9%左右。通过jstack发现cpu最高的线程stack为Thread.sleep
+此类问题相对来说更复杂一些，因为我们已经找到了相关的繁忙代码，但是这类代码不应该造成cpu繁忙。如read from console应该永远都不到，因为没有人输入; 如 thread.sleep不应该造成high cpu。
 
-注意：Step1(ps)中线程号为10进制，Step2(jstack)中为16进制。人肉转换的话，可以使用在线工具 http://www.binaryhexconverter.com/hex-to-decimal-converter|
+这里我给出一个思路
+1. 使用jvisualvm继续看一下，能否找到繁忙method的具体情况。可能在这一步就找到了问题根本原因
+2. 查看相关源代码
 
-本方法非常实用，而且被讨论过很多次（如  杨彪 | 一次线上游戏卡死的解决历程 2017， http://www.boxjar.com/using-top-and-jstack-to-find-the-java-thread-that-is-hogging-the-cpu/ 2013）。建议直接使用现成脚本(譬如：https://github.com/robertleepeak/wizard-scripts/blob/master/show-busiest-java-threads 知名架构师李艳鹏的github）.
+如：read lines from console这个例子，通过查看源代码可知，我们不期望从console读到任何东西，那么为什么读到了？读到了什么值? 可以通过重新编译源代码或者btrace注入的方式，看一下到底读到的什么值，进一步查看。那篇文章中，作者直接在console read之后，加入了一个sleep，简单粗暴的解决了这个问题。其实也没啥问题。
 
-本方法非常适用于生产环境出现的cpu使用过高导致程序缓慢的问题。
-下面的例子中也提供了一个可以直接复制/粘贴使用的例子。
-适用于产品环境 开发/测试环境
+如：tomcat sleep的例子，通过检查源代码，
+```
+at java.lang.Thread.sleep(NativeMethod)
+at org.apache.catalina.core.ContainerBase$ContainerBackgroundProcessor.run(ContainerBase.java: 1355)
+at java.lang.Thread.run(Thread.java:748)
+```
+如果真正的在sleep，cpu肯定不会高。我怀疑下面的backgroundProcessorDelay值有问题。
+```
+	while (!threadDone) {
+		try {
 
-## 哪个(些)方法占用了很多的cpu - 通过visualvm
+			Thread.sleep(backgroundProcessorDelay * 1000L);
+		} catch (InterruptedException e) {
+			// Ignore
+		}
+		
+		if (!threadDone) {
+			processChildren(ContainerBase.this);
+		}
 
-visualvm连接java 进程后，
-1. 点击Sample 标签
-2. 开始你的测试，然后马上点击cpu按钮
-3. cpu占用测试结束后，点击 Stop
-4. 点击Snapshot暂存结果
-5. 观察分析Snapshot结果
-6. Snapshot结果可以保存
+	}
+```
+这个可以通过btrace注入Thread.sleep方法，查看它到底调用的值是多少。
 
-下面例子中，提供了截屏。使用方式比较简单直接。
 
-另外：visualvm还支持使用类似的方式查看内存在检测期间的分配情况。
- 
-开发/测试环境
-因为一般不允许通过visualvm连接产品环境。 
-
-##　哪个(些)方法占用了很多的cpu - 通过hprof 
-官方链接(java8)	
-添加-agentlib:hprof=cpu=samples到你的java进程启动脚本中，开始测试。测试结束后，关闭java进程。java进程退出后，在当前目录形成一个文件java.hprof.txt。这个文件中，包含了cpu使用方法排名。
-本文会提供一个例子输出供参考。
-
-该输出并没有visualvm信息丰富、直观。只有在visualvm无法使用，或者必须background执行的时候，才推荐使用。
-
-使用环境：　None
-平时工作中，我几乎从来没用使用这种方法。因为开发环境中，visualvm更合适。生产环境中，hprof是不会被使用的。
-这里列出来只是提供一个新的思路。
-
-# 例子：查看哪个线程最繁忙（下面脚本可以直接复制粘贴到你的linux shell中)
+## 例子：查看哪个线程最繁忙（下面脚本可以直接复制粘贴到你的linux shell中)
 直接复制下面的几行，就可以得到高cpu的那些线程,以及一个完整的jstack输出文件
 
-	
-~~~~
+```
 process_id=YOUR_PROCESS_ID_TO_BE_REPLACED
 tmp_jstack_file=/tmp/$(date '+%Y%m%d_%H%M%S')_$USER_$$_${process_id}_jstack_$RANDOM
 jstack ${process_id} > $tmp_jstack_file
+
 ps -Leo pid,lwp,user,comm,pcpu --no-headers| grep "^[[:space:]]\+${process_id}[[:space:]]\+" | sort -k5 -r -n | head -n"${top_count:-5}" |  while read thread_line 
 do
-	threadId=$(echo ${thread_line} | awk '{print $2}')
-	threadId0x=$(printf %x ${threadId})		
-	java_thread_info=$(grep "[[:space:]]nid=0x${threadId0x}[[:space:]]" ${tmp_jstack_file})
-	echo ${thread_line} ${java_thread_info}
+    threadId=$(echo ${thread_line} | awk '{print $2}')
+    threadId0x=$(printf %x ${threadId})     
+    java_thread_info=$(grep "[[:space:]]nid=0x${threadId0x}[[:space:]]" ${tmp_jstack_file})
+    echo ${thread_line} ${java_thread_info}
 done
+
 echo "pid lwp user comm pcpu java_thread_info <- above columns"
 echo "see full jstack info here: $tmp_jstack_file"
-~~~~
+```
+
+
 
 这是我的一个例子输出
-	
-~~~~
+```
 wby@BaoyingUbuntu:~$ process_id=1702
 wby@BaoyingUbuntu:~$ ps -Leo pid,lwp,user,comm,pcpu --no-headers| grep "^[[:space:]]\+${process_id}[[:space:]]\+" | sort -k5 -r -n | head -n"${top_count:-5}" |  while read thread_line
 > do
@@ -87,36 +98,42 @@ wby@BaoyingUbuntu:~$ echo "pid lwp user comm pcpu java_thread_info <- above colu
 pid lwp user comm pcpu java_thread_info <- above columns
 wby@BaoyingUbuntu:~$ echo "see full jstack info here: $tmp_jstack_file"
 see full jstack info here: /tmp/20171023_084044_1678_1702_jstack_1280
-~~~~
+```
+
+
 
 在上面例子输出中，我们可以看到"HPROF cpu sampling thread"占用了最多的cpu(1.0)
-1702 1709 wby java 1.0 "HPROF cpu sampling thread" #6 daemon prio=10 os_prio=0 tid=0x00007fdb70123800 nid=0x6ad runnable [0x0000000000000000]
 
-# 例子：通过visualvm定位各个方法占用cpu时间
+```
+1702 1709 wby java 1.0 "HPROF cpu sampling thread" #6 daemon prio=10 os_prio=0 tid=0x00007fdb70123800 nid=0x6ad runnable [0x0000000000000000]
+```
+
+## 例子：通过visualvm定位各个方法占用cpu时间
 
 你可以同本地电脑的visualvm（JDK_HOME/bin/jvisualvm.exe)，连接查看远程服务器上java进程的情况(cpu, thread, memory, 等）。这里将举例介绍如何通过visualvm查看java进程的各个方法使用的cpu情况
 
 如果是本地的java进程，那么启动visualvm之后，可以直接从左侧的Local列表中找到。
-如果是远程的java进程，请确保远程进程打开了相关的端口如( -Dcom.sun.management.jmxremote.port=3333  -Dcom.sun.management.jmxremote.ssl=false  -Dcom.sun.management.jmxremote.authenticate=false -Djava.rmi.server.hostname=远端服务器ip），然后添加JMX链接 - 远端服务器ip：远端端口 (即3333， 如果-Dcom.sun.management.jmxremote.port=3333）
+如果是远程的java进程，请确保远程进程打开了相关的端口如
+```
+-Dcom.sun.management.jmxremote.port=3333  -Dcom.sun.management.jmxremote.ssl=false  -Dcom.sun.management.jmxremote.authenticate=false -Djava.rmi.server.hostname=远端服务器ip
+```
+然后添加JMX链接 - 远端服务器ip：远端端口 (即3333， 如果-Dcom.sun.management.jmxremote.port=3333）
 ![cpu_jvisualvm.simple.png](https://raw.githubusercontent.com/wiki/baoyingwang/JVM_TroubleShooting/images/cpu_jvisualvm.simple.png)
 
 
- 
 
  
 接下来的截图，通过sample更多的package，得到更丰富的结果。
 ![cpu_jvisualvm.setup.profile.package.png](https://raw.githubusercontent.com/wiki/baoyingwang/JVM_TroubleShooting/images/cpu_jvisualvm.setup.profile.package.png)
 ![cpu_jvisualvm.setup.profile.package.output.png](https://raw.githubusercontent.com/wiki/baoyingwang/JVM_TroubleShooting/images/cpu_jvisualvm.setup.profile.package.output.png)
- 
 
-
-# 例子：通过hprof定位各个方法占用cpu时间
+## 例子：通过hprof定位各个方法占用cpu时间
 java -cp ../classes -agentlib:hprof=cpu=samples baoying.memory.HeapEater
 hprof支持更多的功能和参数，详见官方链接(java8)
 
 平时工作中，我几乎从来没用使用这种方法。因为开发环境中，visualvm更合适。生产环境中，hprof是不会被使用的。
 这里列出来只是提供一个新的思路。
-~~~~
+```
 --------
 THREAD START (obj=50000437, id = 200004, name="RMI TCP Accept-0", group="system")
 THREAD START (obj=50000437, id = 200005, name="RMI TCP Accept-3333", group="system")
@@ -274,4 +291,7 @@ rank   self  accum   count trace method
   23  0.12% 99.88%       1 300638 sun.management.ConnectorAddressLink.exportRemote
   24  0.12% 100.00%       1 300669 java.util.logging.LogManager$LoggerContext.requiresDefaultLoggers
 CPU SAMPLES END
-~~~~
+```
+
+
+
