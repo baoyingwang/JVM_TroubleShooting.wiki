@@ -1,4 +1,4 @@
-A few tips. 
+A few tips. Nothing new, but helpful to go through it periodically(every 3 months?) or when starting a probject.
 
 1. memory - record GC activities, by set jvm options
 -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCDateStamps
