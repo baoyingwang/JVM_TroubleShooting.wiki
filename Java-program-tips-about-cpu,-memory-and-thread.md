@@ -1,0 +1,35 @@
+A few tips. 
+
+1. memory - record GC activities, by set jvm options
+-XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCDateStamps
+-XX:+PrintGC -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -Xloggc:Your_GC.txt
+https://docs.oracle.com/javase/8/docs/technotes/tools/unix/java.html
+
+note: rolling gc logs
+java 7  -XX:-UseGCLogFileRotation  -XX:NumberOfGClogFiles=1 -XX:GCLogFileSize=1024K 
+see http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html
+java 8/9 : does not support the rotation anymore!!! see: https://www.azul.com/jdk-9-pitfalls-for-the-unwary/
+
+
+2. memory - record application activities, by journal logs ( to support replay)
+3. memory - monitor recorded activities, and alert if possible issue
+4. thread - record thread count
+5. code - if there is recuring, be aware of the thread stack depth, to avoid StackOverflowError
+see: -Xss 1M
+6. code - thread - immutable object always 
+7. code - string concat in loop or massive usage during xml parsing(practice LBN code enhancement)
+note: since java 7(?), append is used during the direct concat(string + string). But it cannot help with multi method invokation.
+8.  thread - single thread > no/less sharing > simple thread model 
+e.g. AKKA, LMAX Discruptor
+e.g. use blocking queue , or other concurrent collections(e.g. LBN enhancement)
+9. thread - always assign reasonable thread name, including executor
+10. thread - if there is IO operation, or long time wait, please evaluate the impact
+11. thread - avoid check/sleep, but use blocking queue. Yes, you can see such code sometimes.
+12. thread - log thread start/stop. note: cann't do it for executor.
+13. log - log during problem, or critical events, e.g. connection up/down
+what's critical event?
+14. trouble shooting/performance tuning - high cpu method/high cpu thread
+15. troublt shooting/memory issue - for offline check, heap issue by MAT
+16. troublt shooting/memory issue - for online check, 1) brief the heap info, 2)put GC output into utility, e.g easygc.io 3) more the overall health status - check all metrics (cpu, memory, thread, app message rate, OS IO, etc) 4) others - file descriptors (many issues are related with out of file descriptor)
+17. code - be aware the object.wait(), and semaphore.await()
+yes. maybe it is just a typo.
