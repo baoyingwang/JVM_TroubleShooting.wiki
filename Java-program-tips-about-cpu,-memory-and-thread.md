@@ -22,7 +22,15 @@ note: since java 7(?), append is used during the direct concat(string + string).
 8.  thread - single thread > no/less sharing > simple thread model 
 e.g. AKKA, LMAX Discruptor
 e.g. use blocking queue , or other concurrent collections(e.g. LBN enhancement)
-9. thread - always assign reasonable thread name, including executor
+9. thread - always assign reasonable thread name, including executors
+```
+        _marketDataBus = new AsyncEventBus("async evt MD bus - for all engines", Executors.newSingleThreadExecutor(new ThreadFactory() {
+                       @Override
+                       public Thread newThread(Runnable r){ return new Thread(r, "Thread - async evt MD bus - for all engines"); }
+                   }
+            )
+        );
+```
 10. thread - if there is IO operation, or long time wait, please evaluate the impact
 11. thread - avoid check/sleep, but use blocking queue. Yes, you can see such code sometimes.
 12. thread - log thread start/stop. note: cann't do it for executor.
