@@ -50,6 +50,9 @@ You can see the dead lock as shown above. It is straight forard.
 - Each thread hope to access the other object(waiting to lock <0x...>). They have to wait.
 - Since no thread will give up the current object, the wait will be forever(dead-lock)
 
+# TODO
+I cannot find the address e.g. 0x000000076c89c0c8, 0x000000076c89c080; or 0x000000001c1d8d88, 0x000000001c1db828 from heap dump. WHY? MAT support find object by address. I tried short address, too, e.g.0x76c89c0c8
+
 
 # Reference
 
