@@ -50,6 +50,10 @@ You can see the dead lock as shown above. It is straight forard.
 - Each thread hope to access the other object(waiting to lock <0x...>). They have to wait.
 - Since no thread will give up the current object, the wait will be forever(dead-lock)
 
+From MAT, you can find the two thread.Deadlock$Friend objects are marked as 'Busy Monitor'. That does NOT mean dead lock, but
+"Busy Monitor: Everything that has called wait() or notify() or that is synchronized. For example, by calling synchronized(Object) or by entering a synchronized method. Static method means class, non-static method means object."
+http://help.eclipse.org/oxygen/index.jsp?topic=%2Forg.eclipse.mat.ui.help%2Fconcepts%2Fgcroots.html&resultof=%22Busy%20Monitor%22%20%22busy%22%20%22monitor%22%20
+
 # TODO
 I cannot find the address e.g. 0x000000076c89c0c8, 0x000000076c89c080; or 0x000000001c1d8d88, 0x000000001c1db828 from heap dump. WHY? MAT support find object by address. I tried short address, too, e.g.0x76c89c0c8
 
