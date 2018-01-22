@@ -42,6 +42,7 @@ Java stack information for the threads listed above:
 
 Found 1 deadlock.
 ```
+The source code is from [Ref 1]. 
 
 # how to explain the deadlock from the jstack output
 You can see the dead lock as shown above. It is straight forard.
