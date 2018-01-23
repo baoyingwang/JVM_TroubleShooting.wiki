@@ -54,6 +54,144 @@ From MAT, you can find the two thread.Deadlock$Friend objects are marked as 'Bus
 "Busy Monitor: Everything that has called wait() or notify() or that is synchronized. For example, by calling synchronized(Object) or by entering a synchronized method. Static method means class, non-static method means object."
 http://help.eclipse.org/oxygen/index.jsp?topic=%2Forg.eclipse.mat.ui.help%2Fconcepts%2Fgcroots.html&resultof=%22Busy%20Monitor%22%20%22busy%22%20%22monitor%22%20
 
+# another real example of dead lock - my dead lock on matching engine with vert.x TCP
+```
+final RecordParser parser = RecordParser.newDelimited("\n", messageBuffer -> {
+	
+	nextSocket = selectNextSocket(messageBuffer);
+	
+	//here is problem. You are holding the lock of the receiving socket
+	//your are also going to lock the nextSocket
+	nextSocket.send(some_data);
+	
+	//expected way
+	//_vertx.runOnContext((v)->{ nextSocket.send(some_data); }
+	
+});
+
+sockets.forEach(socket ->{
+
+	socket.handler(buffer -> {
+		parser.handle(buffer);
+	});
+});
+```
+
+here is the deadlock jstack output 
+```
+Found one Java-level deadlock:
+=============================
+"pool-2-thread-1":
+  waiting to lock monitor 0x0000000056b49ae8 (object 0x00000000f2b972f8, a io.vertx.core.net.impl.NetSocketImpl),
+  which is held by "vert.x-eventloop-thread-0"
+"vert.x-eventloop-thread-0":
+  waiting to lock monitor 0x000000005352c5e8 (object 0x00000000f2b81838, a io.vertx.core.net.impl.NetSocketImpl),
+  which is held by "vert.x-eventloop-thread-1"
+"vert.x-eventloop-thread-1":
+  waiting to lock monitor 0x0000000056b49ae8 (object 0x00000000f2b972f8, a io.vertx.core.net.impl.NetSocketImpl),
+  which is held by "vert.x-eventloop-thread-0"
+
+Java stack information for the threads listed above:
+===================================================
+"pool-2-thread-1":
+	at io.vertx.core.net.impl.ConnectionBase.writeToChannel(ConnectionBase.java:109)
+	- waiting to lock <0x00000000f2b972f8> (a io.vertx.core.net.impl.NetSocketImpl)
+	at io.vertx.core.net.impl.ConnectionBase.writeToChannel(ConnectionBase.java:127)
+	at io.vertx.core.net.impl.NetSocketImpl.write(NetSocketImpl.java:396)
+	at io.vertx.core.net.impl.NetSocketImpl.write(NetSocketImpl.java:140)
+	at baoying.orderbook.testtool.vertx.VertxClientRoundBatch.sendNextOrder(VertxClientRoundBatch.java:208)
+	at baoying.orderbook.testtool.vertx.VertxClientRoundBatch.lambda$execute$6(VertxClientRoundBatch.java:177)
+	at baoying.orderbook.testtool.vertx.VertxClientRoundBatch$$Lambda$49/223693919.run(Unknown Source)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:511)
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:308)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.access$301(ScheduledThreadPoolExecutor.java:180)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:294)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+	at java.lang.Thread.run(Thread.java:745)
+"vert.x-eventloop-thread-0":
+	at io.vertx.core.net.impl.ConnectionBase.writeToChannel(ConnectionBase.java:109)
+	- waiting to lock <0x00000000f2b81838> (a io.vertx.core.net.impl.NetSocketImpl)
+	at io.vertx.core.net.impl.ConnectionBase.writeToChannel(ConnectionBase.java:127)
+	at io.vertx.core.net.impl.NetSocketImpl.write(NetSocketImpl.java:396)
+	at io.vertx.core.net.impl.NetSocketImpl.write(NetSocketImpl.java:140)
+	at baoying.orderbook.testtool.vertx.VertxClientRoundBatch.sendNextOrder(VertxClientRoundBatch.java:208)
+	at baoying.orderbook.testtool.vertx.VertxClientRoundBatch.lambda$null$2(VertxClientRoundBatch.java:135)
+	at baoying.orderbook.testtool.vertx.VertxClientRoundBatch$$Lambda$38/2095064787.handle(Unknown Source)
+	at io.vertx.core.parsetools.impl.RecordParserImpl.parseDelimited(RecordParserImpl.java:191)
+	at io.vertx.core.parsetools.impl.RecordParserImpl.handleParsing(RecordParserImpl.java:165)
+	at io.vertx.core.parsetools.impl.RecordParserImpl.handle(RecordParserImpl.java:224)
+	at baoying.orderbook.testtool.vertx.VertxClientRoundBatch.lambda$null$3(VertxClientRoundBatch.java:148)
+	at baoying.orderbook.testtool.vertx.VertxClientRoundBatch$$Lambda$39/272678513.handle(Unknown Source)
+	at io.vertx.core.net.impl.NetSocketImpl$DataMessageHandler.handle(NetSocketImpl.java:389)
+	at io.vertx.core.net.impl.NetSocketImpl.handleMessageReceived(NetSocketImpl.java:356)
+	- locked <0x00000000f2b972f8> (a io.vertx.core.net.impl.NetSocketImpl)
+	at io.vertx.core.net.impl.NetClientImpl$1.handleMessage(NetClientImpl.java:247)
+	at io.vertx.core.net.impl.NetClientImpl$1.handleMessage(NetClientImpl.java:244)
+	at io.vertx.core.net.impl.VertxHandler.lambda$channelRead$1(VertxHandler.java:150)
+	at io.vertx.core.net.impl.VertxHandler$$Lambda$48/1445600043.run(Unknown Source)
+	at io.vertx.core.impl.ContextImpl.lambda$wrapTask$2(ContextImpl.java:342)
+	at io.vertx.core.impl.ContextImpl$$Lambda$32/424731199.run(Unknown Source)
+	at io.vertx.core.impl.ContextImpl.executeFromIO(ContextImpl.java:200)
+	at io.vertx.core.net.impl.VertxHandler.channelRead(VertxHandler.java:148)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:362)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:348)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:340)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1359)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:362)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:348)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:935)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:134)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:645)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:580)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:497)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:459)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:858)
+	at java.lang.Thread.run(Thread.java:745)
+"vert.x-eventloop-thread-1":
+	at io.vertx.core.net.impl.ConnectionBase.writeToChannel(ConnectionBase.java:109)
+	- waiting to lock <0x00000000f2b972f8> (a io.vertx.core.net.impl.NetSocketImpl)
+	at io.vertx.core.net.impl.ConnectionBase.writeToChannel(ConnectionBase.java:127)
+	at io.vertx.core.net.impl.NetSocketImpl.write(NetSocketImpl.java:396)
+	at io.vertx.core.net.impl.NetSocketImpl.write(NetSocketImpl.java:140)
+	at baoying.orderbook.testtool.vertx.VertxClientRoundBatch.sendNextOrder(VertxClientRoundBatch.java:208)
+	at baoying.orderbook.testtool.vertx.VertxClientRoundBatch.lambda$null$2(VertxClientRoundBatch.java:135)
+	at baoying.orderbook.testtool.vertx.VertxClientRoundBatch$$Lambda$38/2095064787.handle(Unknown Source)
+	at io.vertx.core.parsetools.impl.RecordParserImpl.parseDelimited(RecordParserImpl.java:191)
+	at io.vertx.core.parsetools.impl.RecordParserImpl.handleParsing(RecordParserImpl.java:165)
+	at io.vertx.core.parsetools.impl.RecordParserImpl.handle(RecordParserImpl.java:224)
+	at baoying.orderbook.testtool.vertx.VertxClientRoundBatch.lambda$null$3(VertxClientRoundBatch.java:148)
+	at baoying.orderbook.testtool.vertx.VertxClientRoundBatch$$Lambda$39/272678513.handle(Unknown Source)
+	at io.vertx.core.net.impl.NetSocketImpl$DataMessageHandler.handle(NetSocketImpl.java:389)
+	at io.vertx.core.net.impl.NetSocketImpl.handleMessageReceived(NetSocketImpl.java:356)
+	- locked <0x00000000f2b81838> (a io.vertx.core.net.impl.NetSocketImpl)
+	at io.vertx.core.net.impl.NetClientImpl$1.handleMessage(NetClientImpl.java:247)
+	at io.vertx.core.net.impl.NetClientImpl$1.handleMessage(NetClientImpl.java:244)
+	at io.vertx.core.net.impl.VertxHandler.lambda$channelRead$1(VertxHandler.java:150)
+	at io.vertx.core.net.impl.VertxHandler$$Lambda$48/1445600043.run(Unknown Source)
+	at io.vertx.core.impl.ContextImpl.lambda$wrapTask$2(ContextImpl.java:342)
+	at io.vertx.core.impl.ContextImpl$$Lambda$32/424731199.run(Unknown Source)
+	at io.vertx.core.impl.ContextImpl.executeFromIO(ContextImpl.java:200)
+	at io.vertx.core.net.impl.VertxHandler.channelRead(VertxHandler.java:148)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:362)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:348)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:340)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1359)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:362)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:348)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:935)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:134)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:645)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:580)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:497)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:459)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:858)
+	at java.lang.Thread.run(Thread.java:745)
+
+Found 1 deadlock.
+
+```
+
 # TODO
 I cannot find the address e.g. 0x000000076c89c0c8, 0x000000076c89c080; or 0x000000001c1d8d88, 0x000000001c1db828 from heap dump. WHY? MAT support find object by address. I tried short address, too, e.g.0x76c89c0c8
 
