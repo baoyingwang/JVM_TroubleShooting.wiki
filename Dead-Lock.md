@@ -64,7 +64,7 @@ final RecordParser parser = RecordParser.newDelimited("\n", messageBuffer -> {
 	//your are also going to lock the nextSocket
 	nextSocket.send(some_data);
 	
-	//expected way
+	//expected way. the vertx will coordinate the thread to avoid thread lock
 	//_vertx.runOnContext((v)->{ nextSocket.send(some_data); }
 	
 });
