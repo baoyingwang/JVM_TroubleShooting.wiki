@@ -4,10 +4,16 @@ Safepoint is an important concept if you are tuning JVM performance.
 Read this link for brief and related setup: http://blog.ragozin.info/2012/10/safepoints-in-hotspot-jvm.html
 Read this link for indepth(copied below):  http://chriskirk.blogspot.com/2013/09/what-is-java-safepoint.html
 
+this page will also cover biased lock: 
+“When Biased Locking is enabled, an object is “biased” toward the thread which first acquires its monitor (locks it) and subsequent acquisitions of the monitor (locking) performed by the same thread are relatively much faster on multiprocessor machines.”
+from http://www.cnblogs.com/princessd8251/articles/5277854.html
+
+
 # In short
 1. print safepoint
 -XX:+PrintGCApplicationStoppedTime XX:+PrintSafepointStatistics –XX:PrintSafepointStatisticsCount=1
-note: these will be printed to console, rather than gc log. 
+* note: these will be printed to console, rather than gc log. 
+* It is always good idea to print GC at same time: -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCDateStamps -XX:+PrintGC -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -Xloggc:Your_GC.txt
 
 2. analyze the console output
 - what's the frequency
@@ -21,7 +27,9 @@ Just list some options, rather than recommendation. Maybe it has side effects on
 * Disable the guarantee safepoint interval: -XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=0
 
 * Disable biased locking: -XX:-UseBiasedLocking
-Biased Lock: http://www.cnblogs.com/princessd8251/articles/5277854.html, and https://m.aliyun.com/yunqi/articles/72698
+If you find many revoke bias from the console output, this maybe is an option. e,g,  
+https://m.aliyun.com/yunqi/articles/72698
+
 
 * disables intermediate compilation tiers (1, 2, 3) -XX:-TieredCompilation , so that a method is either interpreted or compiled at the maximum optimization level (C2).
 https://stackoverflow.com/questions/38721235/what-exactly-does-xx-tieredcompilation-do
