@@ -16,7 +16,7 @@ Here, I hope to tell
 # how to identify dead lock
 
 1. from jvisualvm, it will alert if there is any deadlock. 
-2. from jstack output, it will provide deadlock at the tailing part
+2. from jstack output(by jstack cmd, or visualvm), it will provide deadlock at the tailing part
 e.g.
 ```
 Found one Java-level deadlock:
