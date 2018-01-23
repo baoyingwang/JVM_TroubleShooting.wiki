@@ -10,7 +10,7 @@ Here, I hope to tell
 
 # how to avoid deadlock
 1. be clear on deadlock mechnism
-2. be aware the locks sequence if there are multi-locks
+2. be aware the locks sequence if there are multi-locks in your own code. Lock A/B/C, and unlock C/B/A. 
 3. be clear on the thread-model. Since maybe you don't lock the object by your own code, but there are still dead lock. e.g. below section: 'another real example of dead lock - my dead lock on matching engine with vert.x TCP'
 
 # how to identify dead lock
