@@ -51,6 +51,6 @@ https://wiki.openssl.org/index.php/Manual:S_client(1)
 # Appnedix - useful tool - sslyze to check the server ciphers
 
 use sslyze to analyze the related ciphers etc.
-sslyze_cli.exe --regular remote_ip:port
-see: https://github.com/nabla-c0d3/sslyze new repo
-see: https://github.com/iSECPartners/sslyze orignal repo.
+* sslyze_cli.exe --regular remote_ip:port
+* see: https://github.com/nabla-c0d3/sslyze new repo
+* see: https://github.com/iSECPartners/sslyze orignal repo.
