@@ -36,6 +36,11 @@ note: as an extension, it support two way authentication, see https://en.wikiped
 refer - http://www.tldp.org/HOWTO/SSL-Certificates-HOWTO/
 
 * how to setup for a general java app
+1. javax.net.ssl.keyStore - keystore file which includes client own cert and key
+1. javax.net.ssl.keyStorePassword - password of the key
+1. javax.net.ssl.trustStore - keystore file which includes CA cert
+See: http://stackoverflow.com/questions/5871279/java-ssl-and-cert-keystore
+
 * how to setup vertx tcp SSL http://vertx.io/docs/vertx-core/java/#ssl
 * how to setup QuickFixJ SSL - see https://github.com/baoyingwang/QuickFixJTutorial/wiki/QFJ-SSL
 
