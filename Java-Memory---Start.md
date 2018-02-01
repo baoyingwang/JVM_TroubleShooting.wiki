@@ -55,10 +55,10 @@ You have to know what's thread stack, and what's heap. You can find many memory 
 -- from https://dzone.com/articles/jvm-architecture-explained
 
 # Limitations on java memory
-heap size
-stack size ( each thread has its own stack)
-stack depth
-native memory size
+* heap size
+* stack size ( each thread has its own stack)
+* stack depth
+* native memory size
 
 TODO : add more details about the limitations
 
