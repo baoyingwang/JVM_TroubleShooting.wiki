@@ -82,7 +82,7 @@ http://www.java2s.com/Tutorial/Java/0490__Security/SSLSimpleServer.htm
      authentication for non-SSL-aware programs.
 ```
 
-See my another wiki: https://github.com/baoyingwang/LibrariesEvaluation/wiki/Tool-:-Stunnel-as-SSL-relay
+See my another wiki for Stunnel: https://github.com/baoyingwang/LibrariesEvaluation/wiki/Tool-:-Stunnel-as-SSL-relay
 
 # Trouble Shooting
 
