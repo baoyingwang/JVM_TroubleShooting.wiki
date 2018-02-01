@@ -39,6 +39,14 @@ note: as an extension, it support two way authentication, see https://en.wikiped
 
 # Us Stunnel as relay, to avoid SSL complexity in Java
 
+```
+     The stunnel program is designed to work as an SSL encryption
+     wrapper between remote client and local (inetd-startable) or
+     remote servers. The goal is to facilitate SSL encryption and
+     authentication for non-SSL-aware programs.
+```
+
+See my another wiki: https://github.com/baoyingwang/LibrariesEvaluation/wiki/Tool-:-Stunnel-as-SSL-relay
 
 # Trouble Shooting
 - add logging
