@@ -10,10 +10,12 @@ If you don't anyone else to see your traffic, TLS is required.
 
 Several roles
 1. CA - who issue the certificate
-2. The application server(who listen) - setup: own the key, send cert request to CA and get signed certificate from CA; runtime: send the signed cert to client for identify verification.
+2. The application server(who listen) - setup: own the key, send cert request to CA and get signed certificate(with specific FQDN list) from CA; runtime: send the signed cert to client for identify verification.
 3. The application client - add CA's certificate to trust list, and then when the server sends the signed cert to client, the client will verify that with the trust list.
 
 See [X509 certificate](https://en.wikipedia.org/wiki/X.509) to know more about certificates
+
+note: for client, JRE has embedded many known CA. You can check the JRE_HOME/lib/security/cacerts file with keytool ( keytool -list -v -keystore cacerts and default pwd:changeit)
 
 The TLS handshake with diagram
 
