@@ -14,8 +14,7 @@ Several roles
 
 See the TLS handshake with diagram
 
-[TLS handshake - one way](http://docs.oracle.com/cd/E25054_01/core.1111/e10105/img/ssl_hello.gif)
-
+(![TLS handshake - one way](http://docs.oracle.com/cd/E25054_01/core.1111/e10105/img/ssl_hello.gif)
 Linked from http://docs.oracle.com/cd/E25054_01/core.1111/e10105/img/ssl_hello.gif directly.
 See explanation: https://en.wikipedia.org/wiki/Transport_Layer_Security#Basic_TLS_handshake
 
