@@ -16,7 +16,7 @@ see http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html
 3. memory - monitor recorded activities, and alert if possible issue
 4. thread - record thread count every X(e.g. X=20) seconds. It will help you to identify thread leak if any.
 5. code - if there is recursive, be aware of the thread stack depth, to avoid StackOverflowError
-see: -Xss 1M. JDK does not support define the depth of invocation. But too deep invocation will make the stack full.
+see: -Xss1M. JDK does not support define the depth of invocation. But too deep invocation will make the stack full.
 6. code - thread - immutable object always 
 7. code - string concat in loop or massive usage during xml parsing(practice LBN code enhancement)
 note: since java 7(?), append is used during the direct concat(string + string). But it cannot help with multi method invokation.
