@@ -1,6 +1,10 @@
 # Introduction
 
-I will provide some code, and some brief&critical information. For more detail, pls google it.
+After read this(and maybe google related topics)
+1. have brief idea on the java memory layout, from code level.
+2. have brief idea on how a simple GC works
+3. be aware of the memory limitations, and avoid issues on them
+
 
 
 # What's on thread stack, and heap
