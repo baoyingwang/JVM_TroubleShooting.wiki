@@ -1,7 +1,11 @@
 # Status - under construction
+
 # Introduction
 
-# prepare some self-signed cert for practice
+This page will provide
+1. an introduction on certificates
+2. how to setup the certificate for java server, and java client
+3. trouble shooting for SSL related issue
 
 # what's cert, and how can I use it?
 
@@ -27,6 +31,8 @@ note: as an extension, it support two way authentication, see https://en.wikiped
 
 
 # Practice
+
+* prepare some self-signed cert for practice
 * how to setup for a general java app
 * how to setup vertx tcp SSL http://vertx.io/docs/vertx-core/java/#ssl
 * how to setup Apache, Tomcat, others?
