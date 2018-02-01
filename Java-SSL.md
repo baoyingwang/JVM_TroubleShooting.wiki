@@ -33,12 +33,20 @@ note: as an extension, it support two way authentication, see https://en.wikiped
 # Practice
 
 * prepare some self-signed cert for practice
-refer - http://www.tldp.org/HOWTO/SSL-Certificates-HOWTO/
+1. openssl is a good tool for that. It can generate key/cert request/cert/etc.refer - http://www.tldp.org/HOWTO/SSL-Certificates-HOWTO/
+1. java keytool could also be used.
+
+I personally prefer the openssl(maybe cause I am more familiar with it), although I have to import the generated file to java keystore.
+With openssl output, you can setup the files to Apache easily. The java keystore files is only for Java.
+
+Anyway, the openssl output, and the java keystore(keytool output_ can be translated each other.  Pls refer the related command usage. 
+
 
 * how to setup for a general java app
 1. javax.net.ssl.keyStore - keystore file which includes client own cert and key
 1. javax.net.ssl.keyStorePassword - password of the key
 1. javax.net.ssl.trustStore - keystore file which includes CA cert
+
 See: http://stackoverflow.com/questions/5871279/java-ssl-and-cert-keystore
 
 * how to setup vertx tcp SSL http://vertx.io/docs/vertx-core/java/#ssl
