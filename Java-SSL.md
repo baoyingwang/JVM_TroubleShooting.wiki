@@ -3,10 +3,10 @@
 
 # prepare some self-signed cert for practice
 
-# what's cert/pki/X509, and how can I use it?
+# what's cert, and how can I use it?
 
 TLS(previously SSL) is used to encrypt the message transmission. See:  https://en.wikipedia.org/wiki/Transport_Layer_Security
-If you don't anyone else to see your traffic, you need TLS.
+If you don't anyone else to see your traffic, TLS is required.
 
 Several roles
 1. CA - who issue the certificate
