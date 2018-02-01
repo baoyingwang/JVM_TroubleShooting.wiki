@@ -56,17 +56,20 @@ with the prepared key/cert, you can easily setup you java client with below syst
 See: http://stackoverflow.com/questions/5871279/java-ssl-and-cert-keystore
 
 
-Java server app
-java -Djavax.net.ssl.keyStore=you_key_store -Djavax.net.ssl.keyStorePassword=key_store_pwd -Djavax.net.ssl.trustStore=not_required_since_not_verify_client_for_one_way yourServerMainClass
+Java server app (-Djavax.net.ssl.trustStore is not required since not verify client with one way)
+java -Djavax.net.ssl.keyStore=you_key_store -Djavax.net.ssl.keyStorePassword=key_store_pwd  yourServerMainClass
 
-Java client app(only trustStore)
+Java client app(only trustStore required for one way)
 java -Djavax.net.ssl.trustStore=key_store_with_CA_cert_who_sign_svr_cert yourClientMainClass
 
 how to generate these key store file?
 1. refer the keytool command, and openssl command
 1. TODO I will add some examples here.
 
-* how to setup vertx tcp SSL http://vertx.io/docs/vertx-core/java/#ssl
+BTW: you have to setup SSL Socket Server, and SSL Socket Client. I would strong recommend you to use vertx, which simplify our programming greatly. See next sectino about vertx ssl, and see the https://github.com/baoyingwang/LibrariesEvaluation/wiki/Vertx-TCP-saves-your-effort-greatly-to-write-a-TCP-application
+http://www.java2s.com/Tutorial/Java/0490__Security/SSLSimpleServer.htm
+
+## how to setup vertx tcp SSL http://vertx.io/docs/vertx-core/java/#ssl
 * how to setup QuickFixJ SSL - see https://github.com/baoyingwang/QuickFixJTutorial/wiki/QFJ-SSL
 
 
