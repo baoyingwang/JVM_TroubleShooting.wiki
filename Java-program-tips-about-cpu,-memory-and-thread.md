@@ -1,14 +1,15 @@
 A few tips. Nothing new, but helpful to go through it periodically(every 3 months?) or when starting a probject.
 
 1. memory - record GC activities, by set jvm options
+
 -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCDateStamps
 -XX:+PrintGC -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -Xloggc:Your_GC.txt
 https://docs.oracle.com/javase/8/docs/technotes/tools/unix/java.html
 
 note: rolling gc logs
-java 7  -XX:-UseGCLogFileRotation  -XX:NumberOfGClogFiles=1 -XX:GCLogFileSize=1024K 
+* java 7  -XX:-UseGCLogFileRotation  -XX:NumberOfGClogFiles=1 -XX:GCLogFileSize=1024K 
 see http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html
-java 8/9 : does not support the rotation anymore!!! see: https://www.azul.com/jdk-9-pitfalls-for-the-unwary/
+* java 8/9 : does not support the rotation anymore!!! see: https://www.azul.com/jdk-9-pitfalls-for-the-unwary/
 
 
 2. memory - record application activities, by journal logs ( to support replay)
