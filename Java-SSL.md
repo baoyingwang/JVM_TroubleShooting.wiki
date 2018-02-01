@@ -51,6 +51,19 @@ See my another wiki: https://github.com/baoyingwang/LibrariesEvaluation/wiki/Too
 # Trouble Shooting
 - add logging
 
+# Appendix - setup Apache SSL
+https://www.sslshopper.com/apache-server-ssl-installation-instructions.html
+```
+<VirtualHost 192.168.0.1:443>
+DocumentRoot /var/www/website
+ServerName www.domain.com
+SSLEngine on
+SSLCertificateFile /etc/ssl/crt/primary.crt
+SSLCertificateKeyFile /etc/ssl/crt/private.key
+SSLCertificateChainFile /etc/ssl/crt/intermediate.crt
+</VirtualHost> 
+```
+
 # Appendix - useful keytool commands
 
 https://www.sslshopper.com/article-most-common-java-keytool-keystore-commands.html
