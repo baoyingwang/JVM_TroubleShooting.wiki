@@ -52,7 +52,15 @@ refer - http://www.tldp.org/HOWTO/SSL-Certificates-HOWTO/
 See my another wiki: https://github.com/baoyingwang/LibrariesEvaluation/wiki/Tool-:-Stunnel-as-SSL-relay
 
 # Trouble Shooting
-- add logging
+
+Enable the logging, by setup -Djavax.net.debug=all or ssl
+* all ： turn on all debugging
+* ssl ： turn on ssl debugging
+http://docs.oracle.com/javase/1.5.0/docs/guide/security/jsse/ReadDebug.html
+
+I prefer the 'all' option. It tells everything.
+
+
 
 # Appendix - setup Apache SSL
 https://www.sslshopper.com/apache-server-ssl-installation-instructions.html
