@@ -77,6 +77,10 @@ Think about how/why your application would meet problem because of the limitatio
 
 # GC steps - with example of ParNew + CMS
 
+note: glad to find that this link(https://github.com/FoxxMD/intellij-jvm-options-explained) has provided the options for ParNew+CMS and G1 parameters, and many others.
+For CMS -XX:+UseConcMarkSweepGC -XX:+UseParNewGC
+For G1 -XX:+UseG1GC
+
 TODO : add more details, by analyze the GC output
 
 
