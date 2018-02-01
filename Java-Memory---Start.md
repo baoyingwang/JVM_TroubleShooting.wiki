@@ -55,25 +55,23 @@ You have to know what's thread stack, and what's heap. You can find many memory 
 -- from https://dzone.com/articles/jvm-architecture-explained
 
 # Limitations on java memory
+
 * heap size
 * stack size ( each thread has its own stack)
 * stack depth
 * native memory size
 
-TODO : add more details about the limitations
+Think about how/why your application would meet problem because of the limitations; how can you identify the issue and resolve it; how can you avoid the issue during coding.
+
+* heap size : slow consumer issue; 
+* stack size : ?
+* stack depth : recursive too deep, e.g. merge sort depth on sorted array , length 10240
+* native memory size - too many threads
 
 # GC steps - with example of ParNew + CMS
 
 TODO : add more details, by analyze the GC output
 
-# Example which could break the limitations
-
-Break each limitation 
-- heap size 
-- stack size
-- recursive too deep 
-merge sort depth on sorted array , length 10240
-- native memory size - too many threads
 
 # Finally, if you hope to know more
 pls
