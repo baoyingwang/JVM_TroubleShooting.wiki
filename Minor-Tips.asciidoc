@@ -1,0 +1,6 @@
+
+Print all parameters
+java -XX:+PrintFlagsFinal -version
+This command will print all
+
+also refer https://github.com/FoxxMD/intellij-jvm-options-explained
