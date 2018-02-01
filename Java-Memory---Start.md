@@ -29,13 +29,13 @@ public class StackOrHeap{
 
 ```
 
-h2 Stack
+## Stack
 
 2 thread stack 1) main thread, 2) the new thread
 * new thread stack :  someData(only the class reference, not the full byte array); x; s reference
 * main thread stack: the t reference
 
-h2 heap
+## heap
 * the byte[100] data 
 * the s data
 * the thread: t data
@@ -43,3 +43,30 @@ h2 heap
 
 You have to know what's thread stack, and what's heap. You can find many memory layout diagram, e.g.
 ![JVM-Architecture.png](http://www.javainterviewpoint.com/wp-content/uploads/2016/01/JVM-Architecture.png)
+
+# Limitations on java memory
+heap size
+stack size ( each thread has its own stack)
+stack depth
+native memory size
+
+TODO : add more details about the limitations
+
+# GC steps - with example of ParNew + CMS
+
+TODO : add more details, by analyze the GC output
+
+# Example which could break the limitations
+
+Break each limitation 
+- heap size 
+- stack size
+- recursive too deep 
+merge sort depth on sorted array , length 10240
+- native memory size - too many threads
+
+# Finally, if you hope to know more
+pls
+google it
+see KB - GC Overview
+see KB - memory layout with pmap and NMT(https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/tooldescr007.html)
