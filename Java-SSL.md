@@ -40,4 +40,17 @@ note: as an extension, it support two way authentication, see https://en.wikiped
 # Trouble Shooting
 - add logging
 
-# Appendix - useful commands
+# Appendix - useful keytool commands
+
+# Appendix - useful openssl commands
+
+verify whether your cert can work to connect with remote server
+openssl s_client -connect <remote_ip:port>  -cert  your_cert -key your_key -CAfile  CA_which_trust_remote_server_cert.pem
+https://wiki.openssl.org/index.php/Manual:S_client(1)
+
+# Appnedix - useful tool - sslyze to check the server ciphers
+
+use sslyze to analyze the related ciphers etc.
+sslyze_cli.exe --regular remote_ip:port
+see: https://github.com/nabla-c0d3/sslyze new repo
+see: https://github.com/iSECPartners/sslyze orignal repo.
