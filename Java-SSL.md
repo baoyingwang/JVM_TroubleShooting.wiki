@@ -13,7 +13,9 @@ Several roles
 3. The application client - add CA's certificate to trust list, and then when the server sends the signed cert to client, the client will verify that with the trust list.
 
 See the TLS handshake with diagram
+
 [TLS handshake - one way](http://docs.oracle.com/cd/E25054_01/core.1111/e10105/img/ssl_hello.gif)
+
 Linked from http://docs.oracle.com/cd/E25054_01/core.1111/e10105/img/ssl_hello.gif directly.
 See explanation: https://en.wikipedia.org/wiki/Transport_Layer_Security#Basic_TLS_handshake
 
