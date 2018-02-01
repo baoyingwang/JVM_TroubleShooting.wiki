@@ -67,6 +67,8 @@ merge sort depth on sorted array , length 10240
 
 # Finally, if you hope to know more
 pls
-google it
-see KB - GC Overview
-see KB - memory layout with pmap and NMT(https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/tooldescr007.html)
+* google it
+* see KB - GC Overview, which will cover more on each GC algo, and related parameters
+* see KB - memory layout with pmap, which will cover more from OS level, including NMT(https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/tooldescr007.html)
+
+note: the KB article will be put to github shortly
