@@ -32,7 +32,7 @@ note: as an extension, it support two way authentication, see https://en.wikiped
 
 # Practice
 
-* prepare some self-signed cert for practice
+## prepare some self-signed cert for practice
 1. openssl is a good tool for that. It can generate key/cert request/cert/etc.refer - http://www.tldp.org/HOWTO/SSL-Certificates-HOWTO/
 1. java keytool could also be used.
 
@@ -41,13 +41,30 @@ With openssl output, you can setup the files to Apache easily. The java keystore
 
 Anyway, the openssl output, and the java keystore(keytool output_ can be translated each other.  Pls refer the related command usage. 
 
+For simplicity, we will only setup one way, authentication.  Once you are familiar with one-way, the two way is straight forward.
+You will get below files
+1. CA files - CA cert, CA key(no such key in real life, since you will ask 3rd party vendor, e.g. Symantec, to sign that).
+2. server side: serverkey, server cert signed by CA
+3. client side: nothing, but client side will ad the CA cert to client trust list.
 
-* how to setup for a general java app
+## how to setup for a general java app
+with the prepared key/cert, you can easily setup you java client with below system env(-Denv=value)
 1. javax.net.ssl.keyStore - keystore file which includes client own cert and key
 1. javax.net.ssl.keyStorePassword - password of the key
 1. javax.net.ssl.trustStore - keystore file which includes CA cert
 
 See: http://stackoverflow.com/questions/5871279/java-ssl-and-cert-keystore
+
+
+Java server app
+java -Djavax.net.ssl.keyStore=you_key_store -Djavax.net.ssl.keyStorePassword=key_store_pwd -Djavax.net.ssl.trustStore=not_required_since_not_verify_client_for_one_way yourServerMainClass
+
+Java client app(only trustStore)
+java -Djavax.net.ssl.trustStore=key_store_with_CA_cert_who_sign_svr_cert yourClientMainClass
+
+how to generate these key store file?
+1. refer the keytool command, and openssl command
+1. TODO I will add some examples here.
 
 * how to setup vertx tcp SSL http://vertx.io/docs/vertx-core/java/#ssl
 * how to setup QuickFixJ SSL - see https://github.com/baoyingwang/QuickFixJTutorial/wiki/QFJ-SSL
