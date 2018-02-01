@@ -1,11 +1,16 @@
 # Introduction
 
+This page the level between #1 and #2. It will give you the brief, but will not give too many details. It will give you the direction, on how to proceed.
+This page is for beginners, who hope to have a overall idea on java memory.
+
+Why this page is introduced, since there are already many good articles? like
+1. there are many long articles to explain with in-depth knowledge. 
+2. the stackoverflow to explain many questions, with excellent answers
+
 After read this(and maybe google related topics)
 1. have brief idea on the java memory layout, from code level.
 2. have brief idea on how a simple GC works
 3. be aware of the memory limitations, and avoid issues on them
-
-
 
 # What's on thread stack, and heap
 
@@ -47,6 +52,7 @@ public class StackOrHeap{
 
 You have to know what's thread stack, and what's heap. You can find many memory layout diagram, e.g.
 ![JVM-Architecture.png](http://www.javainterviewpoint.com/wp-content/uploads/2016/01/JVM-Architecture.png)
+-- from https://dzone.com/articles/jvm-architecture-explained
 
 # Limitations on java memory
 heap size
