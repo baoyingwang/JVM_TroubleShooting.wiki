@@ -57,9 +57,12 @@ You have to know what's thread stack, and what's heap. You can find many memory 
 # Limitations on java memory
 
 * heap size
-* stack size ( each thread has its own stack) - if there is recursive, be aware of the thread stack depth, to avoid StackOverflowError
-see: -Xss1M. JDK does not support define the depth of invocation. But too deep invocation will make the stack full.
+* stack size ( each thread has its own stack) e.g.: -Xss1M . Check https://github.com/FoxxMD/intellij-jvm-options-explained
 * stack depth
+See : MaxJavaStackTraceDepth parameter at https://github.com/FoxxMD/intellij-jvm-options-explained and https://stackoverflow.com/questions/19864293/which-arguments-stand-for-what-in-jvm-memory-options
+Try
+java -XX:+PrintFlagsFinal -version | grep MaxJavaStackTraceDepth
+
 * native memory size
 
 Think about how/why your application would meet problem because of the limitations; how can you identify the issue and resolve it; how can you avoid the issue during coding.
