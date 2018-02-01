@@ -57,7 +57,8 @@ You have to know what's thread stack, and what's heap. You can find many memory 
 # Limitations on java memory
 
 * heap size
-* stack size ( each thread has its own stack)
+* stack size ( each thread has its own stack) - if there is recursive, be aware of the thread stack depth, to avoid StackOverflowError
+see: -Xss 1M. JDK does not support define the depth of invocation. But too deep invocation will make the stack full.
 * stack depth
 * native memory size
 
@@ -67,6 +68,9 @@ Think about how/why your application would meet problem because of the limitatio
 * stack size : ?
 * stack depth : recursive too deep, e.g. merge sort depth on sorted array , length 10240
 * native memory size - too many threads
+
+
+
 
 # GC steps - with example of ParNew + CMS
 
