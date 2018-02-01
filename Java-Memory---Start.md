@@ -14,13 +14,13 @@ public class StackOrHeap{
     public static void main(String[] args){
         Thread t = new Thread(new Runnable(){
             public void run(){
-              java.util.concurrent.TimeUnit.SECONDS.sleep(5);
               byte[] someData = new byte[100];
               int x = 5;
               Something s = new Sometime();
-              //PLS explain, NOW what's on stack, and what's on heap
+              //PLS explain, what's on stack, and what's on heap, when the program comes here
             }
         });
+        t.start();
 
     }
 
@@ -28,6 +28,17 @@ public class StackOrHeap{
 }
 
 ```
+
+h2 Stack
+
+2 thread stack 1) main thread, 2) the new thread
+new thread stack :  someData(only the class reference, not the full byte array); x; s reference
+main thread stack: the t reference
+
+heap:
+the byte[100] data 
+the s data
+the thread: t data
 
 
 You have to know what's thread stack, and what's heap. You can find many memory layout diagram, e.g.
