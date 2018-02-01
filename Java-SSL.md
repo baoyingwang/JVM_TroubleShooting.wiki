@@ -9,9 +9,10 @@ https://en.wikipedia.org/wiki/Transport_Layer_Security
 
 
 # Practice
-how to setup vertx tcp SSL http://vertx.io/docs/vertx-core/java/#ssl
-how to setup Apache, Tomcat, others?
-
+* how to setup vertx tcp SSL http://vertx.io/docs/vertx-core/java/#ssl
+* how to setup Apache, Tomcat, others?
 
 # Trouble Shooting
 - add logging
+
+# Appendix - useful commands
