@@ -93,6 +93,13 @@ http://docs.oracle.com/javase/1.5.0/docs/guide/security/jsse/ReadDebug.html
 
 I prefer the 'all' option. It tells everything.
 
+# In-depth
+
+* Which pki/3rd party should be used? Symantec?
+* Limit the access privilege of the key file
+* TLS(SSL) should only be used for the public network communication. Don't use that at trusted network.  So, as Server, the key/cert will be deployed at the first contact point of the service, e.g. the Apache, or the hardware switch.
+* If there is problem on the TLS, get the network packets will always help. Of course, get the application log, too.
+ 
 
 
 # Appendix - setup Apache SSL
