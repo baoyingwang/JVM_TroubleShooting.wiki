@@ -33,9 +33,12 @@ note: as an extension, it support two way authentication, see https://en.wikiped
 # Practice
 
 * prepare some self-signed cert for practice
+refer - http://www.tldp.org/HOWTO/SSL-Certificates-HOWTO/
+
 * how to setup for a general java app
 * how to setup vertx tcp SSL http://vertx.io/docs/vertx-core/java/#ssl
-* how to setup Apache, Tomcat, others?
+* how to setup QuickFixJ SSL - see https://github.com/baoyingwang/QuickFixJTutorial/wiki/QFJ-SSL
+
 
 # Us Stunnel as relay, to avoid SSL complexity in Java
 
