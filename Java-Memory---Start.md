@@ -32,13 +32,13 @@ public class StackOrHeap{
 h2 Stack
 
 2 thread stack 1) main thread, 2) the new thread
-new thread stack :  someData(only the class reference, not the full byte array); x; s reference
-main thread stack: the t reference
+* new thread stack :  someData(only the class reference, not the full byte array); x; s reference
+* main thread stack: the t reference
 
-heap:
-the byte[100] data 
-the s data
-the thread: t data
+h2 heap
+* the byte[100] data 
+* the s data
+* the thread: t data
 
 
 You have to know what's thread stack, and what's heap. You can find many memory layout diagram, e.g.
