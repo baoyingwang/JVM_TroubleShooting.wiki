@@ -58,7 +58,7 @@ You have to know what's thread stack, and what's heap. You can find many memory 
 
 * heap size
 * stack size ( each thread has its own stack) - if there is recursive, be aware of the thread stack depth, to avoid StackOverflowError
-see: -Xss 1M. JDK does not support define the depth of invocation. But too deep invocation will make the stack full.
+see: -Xss1M. JDK does not support define the depth of invocation. But too deep invocation will make the stack full.
 * stack depth
 * native memory size
 
