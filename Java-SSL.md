@@ -37,10 +37,15 @@ note: as an extension, it support two way authentication, see https://en.wikiped
 * how to setup vertx tcp SSL http://vertx.io/docs/vertx-core/java/#ssl
 * how to setup Apache, Tomcat, others?
 
+# Us Stunnel as relay, to avoid SSL complexity in Java
+
+
 # Trouble Shooting
 - add logging
 
 # Appendix - useful keytool commands
+
+https://www.sslshopper.com/article-most-common-java-keytool-keystore-commands.html
 
 # Appendix - useful openssl commands
 
