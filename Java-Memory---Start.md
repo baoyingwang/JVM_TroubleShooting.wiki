@@ -82,6 +82,7 @@ For CMS -XX:+UseConcMarkSweepGC -XX:+UseParNewGC
 For G1 -XX:+UseG1GC
 
 TODO : add more details, by analyze the GC output
+There are many articles which explain the out, but I still provide a brief version here. It will help myself, and readers to have a quick view on it.
 
 
 # Finally, if you hope to know more
