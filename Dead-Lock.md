@@ -4,9 +4,10 @@ what's dead lock.
 It is a common concept. "Deadlock describes a situation where two or more threads are blocked forever, waiting for each other." [Ref 1] 
 
 Here, I hope to tell
+1. how to avoid deadlock - put the first for impatient reader
 1. how to identify dead lock
-2. how to explain the dead lock from jstack
-3. how to avoid deadlock
+1. how to explain the dead lock from jstack
+
 
 # how to avoid deadlock
 1. be clear on deadlock mechnism
