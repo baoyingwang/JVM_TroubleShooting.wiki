@@ -279,3 +279,7 @@ Code:
   0x009fc706: push   $0x9fc706          ;   {section_word}
   0x009fc70b: jmp    0x009bd930         ;   {runtime_call}
 ```
+
+## another examples here
+https://github.com/baoyingwang/LibrariesEvaluation/blob/master/src/main/java/jvm/assembly/SimpleSum_for_PrintAssembly.java
+https://github.com/baoyingwang/LibrariesEvaluation/blob/master/src/main/java/jvm/assembly/SimpleThread_for_PrintAssembly.java
