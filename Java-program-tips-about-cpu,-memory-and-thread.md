@@ -11,6 +11,11 @@ note: rolling gc logs
 see http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html
 * java 8/9 : does not support the rotation anymore!!! see: https://www.azul.com/jdk-9-pitfalls-for-the-unwary/
 
+dump on OOM
+-XX:-HeapDumpOnOutOfMemoryError
+-XX:HeapDumpPath=java_memory.dump.hprof
+see http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html#PerformanceTuning
+
 
 2. memory - record application activities, by journal logs ( to support replay)
 3. memory - monitor recorded activities, and alert if possible issue
