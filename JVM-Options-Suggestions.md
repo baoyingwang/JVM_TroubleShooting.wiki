@@ -1,4 +1,5 @@
 
+# Recommendations
 
 ## Recommended JVM Options - set min/max heap
 
@@ -31,3 +32,7 @@ note: -XX:HeapDumpPath=java_memory.dump.hprof you can specify the heap path, rat
 -XX:+PrintGCApplicationStoppedTime 
 
 see http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html#PerformanceTuning
+
+# Reference
+
+Java VM Options You Should Always Use in Production http://blog.sokolenko.me/2014/11/javavm-options-production.html
