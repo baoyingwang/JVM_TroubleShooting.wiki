@@ -22,17 +22,20 @@ see http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html
 # Recommended JVM Options - heap dump and exit on OOM
 -XX:+HeapDumpOnOutOfMemoryError -XX:+ExitOnOutOfMemoryError 
 
-note: with below, you can specify the heap path, rather than default start path
--XX:HeapDumpPath=java_memory.dump.hprof
-see http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html#PerformanceTuning
+note: the ExitOnOutOfMemoryError requires 1.8_92 or above
+note: I have tested that the heap are generated before exit
+note: -XX:HeapDumpPath=java_memory.dump.hprof you can specify the heap path, rather than default start path 
+
 
 # Recommended JVM Options - print stopped time for tuning
 -XX:+PrintGCApplicationStoppedTime 
 
-
+see http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html#PerformanceTuning
 
 2. memory - record application activities, by journal logs ( to support replay)
 3. memory - monitor recorded activities, and alert if possible issue
+maybe this is not required, since we will always print the GC activities. You can setup a script to monitor the GC activity files changes. Maybe there is already such open source monitor platform(name?)
+
 4. thread - record thread count every X(e.g. X=20) seconds. It will help you to identify thread leak if any.
 5. code - if there is recursive, be aware of the thread stack depth
 See : MaxJavaStackTraceDepth parameter at https://github.com/FoxxMD/intellij-jvm-options-explained and https://stackoverflow.com/questions/19864293/which-arguments-stand-for-what-in-jvm-memory-options
