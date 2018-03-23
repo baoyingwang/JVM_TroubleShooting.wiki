@@ -2,8 +2,8 @@
 # Recommendations
 
 ## Setup GC strategy
-* For CMS -XX:+UseConcMarkSweepGC -XX:+UseParNewGC 
-* For G1 -XX:+UseG1GC
+* For CMS -XX:+UseParNewGC -XX:+UseConcMarkSweepGC 
+* For G1  -XX:+UseG1GC
 
 I will suggest CMS with java 8, (and maybe java 9).
 If G1 is upgraded/proved better than CMS, we can switch to G1(with higher java 10?)
