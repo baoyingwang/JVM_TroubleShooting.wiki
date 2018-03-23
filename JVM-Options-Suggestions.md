@@ -27,7 +27,7 @@ note: I have tested that the heap are generated before exit
 note: -XX:HeapDumpPath=java_memory.dump.hprof you can specify the heap path, rather than default start path 
 
 
-# Recommended JVM Options - print stopped time for tuning
+## Recommended JVM Options - print stopped time for tuning
 -XX:+PrintGCApplicationStoppedTime 
 
 see http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html#PerformanceTuning
