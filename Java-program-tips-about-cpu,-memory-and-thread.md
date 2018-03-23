@@ -1,20 +1,34 @@
 A few tips. Nothing new, but helpful to go through it periodically(every 3 months?) or when starting a probject.
 
-1. memory - record GC activities, by set jvm options
+# Recommended JVM Options - set min/max heap
 
--XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCDateStamps
--XX:+PrintGC -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -Xloggc:Your_GC.txt
-https://docs.oracle.com/javase/8/docs/technotes/tools/unix/java.html
+-Xms2048m -Xmx2048m
+
+* note: to reduce the time of memory allocation, it is recommended to set same Xms(min) value with Xmx(max) value.
+* note: for 32bit jvm, don't put to too big(I suggest it be less than 2048m for 32bit jvm), since we have to leave some memory for native memory, where threads will reside.
+
+# Recommended JVM Options - record GC activities, by set jvm options
+
+-XX:+PrintGC -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -Xloggc:Your_GC$(date '+%Y/%m/%d %H:%M:%S').txt
+
+refer: https://docs.oracle.com/javase/8/docs/technotes/tools/unix/java.html
 
 note: rolling gc logs
 * java 7  -XX:-UseGCLogFileRotation  -XX:NumberOfGClogFiles=1 -XX:GCLogFileSize=1024K 
 see http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html
-* java 8/9 : does not support the rotation anymore!!! see: https://www.azul.com/jdk-9-pitfalls-for-the-unwary/
+* java 8/9 : does not support the rotation anymore!!! see: https://www.azul.com/jdk-9-pitfalls-for-the-unwary/ So, I added the start time as part of GC output file name, to mitigate this problem.
 
-dump on OOM
--XX:-HeapDumpOnOutOfMemoryError
+
+# Recommended JVM Options - heap dump and exit on OOM
+-XX:+HeapDumpOnOutOfMemoryError -XX:+ExitOnOutOfMemoryError 
+
+note: with below, you can specify the heap path, rather than default start path
 -XX:HeapDumpPath=java_memory.dump.hprof
 see http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html#PerformanceTuning
+
+# Recommended JVM Options - print stopped time for tuning
+-XX:+PrintGCApplicationStoppedTime 
+
 
 
 2. memory - record application activities, by journal logs ( to support replay)
