@@ -43,13 +43,18 @@ jmap -dump:format=b,file=YOUR_EXPECTED_HEAP_DUMP_FILE_NAME pid
 
 ## 操作系统自带的命令，如top, ps等
 
-* top可以查看操作系统负载,按照使资源(cpu, memory)使用情况给进程配徐。 TODO : 给出系统负载的那个解释
-the top, and uptime will show the load in the past 1, 5, 15 minutes
-Normally, each cpu core should be <3 load.
-note: the load means the average process number in execution queue. A process is in execution queue, if it is not waiting IO, and it is not terminted(not waiting to be terminated), and not in wait API system call.
+* top可以查看操作系统负载,按照使资源(cpu, memory)使用情况给进程配徐。 
+1. the top, and uptime will show the load in the past 1, 5, 15 minutes。 Normally, each cpu core should be <3 load.
+2. the load means the average process number in execution queue. A process is in execution queue, if it is not waiting IO, and it is not terminted(not waiting to be terminated), and not in wait API system call.
 
 * ps 通过组合各种参数，查看进程，或者内部线程(light weight process)的内部情况. TODO : 给出常用参数列表
-* pmap 这个命令可以查看进程(任何linux进程，不只jvm）的内存地址分配。有一些深入的内存问题，可能需要查看这个。TODO : 给出java NMT的分析与pmap的关系。
+1. [CPU 01_Java进程高CPU使用调查方法简介](https://github.com/baoyingwang/JVM_TroubleShooting/wiki/CPU---01_Java%E8%BF%9B%E7%A8%8B%E9%AB%98CPU%E4%BD%BF%E7%94%A8%E8%B0%83%E6%9F%A5%E6%96%B9%E6%B3%95%E7%AE%80%E4%BB%8B) 中就使用了ps来获得每个线程的cpu使用率。
+
+* pmap 这个命令可以查看进程(任何linux进程，不只jvm）的内存地址分配。有一些深入的内存问题，可能需要查看这个。
+1. 参考： [Java内存之本地内存分析神器： NMT 和 pmap](http://blog.csdn.net/jicahoo/article/details/50933469) 
+2. 我在调查XXX GW的最大容量的时候，是用了pmap来定位各个线程使用native memory的情况，是很有帮助的。进而了解到，线程数量与heap大小之间的反向关系(TODO 一篇文档待整理). 
+
+
 * TODO 其他命令
 
 # 工具一览 - 线下排查
