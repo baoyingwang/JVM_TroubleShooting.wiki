@@ -1,1 +1,2 @@
-Welcome to the JVM_TroubleShooting wiki!
+保持一颗好奇心！
+没有银弹，不要迷信/盲从，一点一滴的去研究、总结.
