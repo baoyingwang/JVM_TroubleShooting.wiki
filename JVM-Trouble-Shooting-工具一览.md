@@ -75,7 +75,8 @@ note: it will query all ab fields whose length > 1000
 ```
 5. 知道如何查看线程列表。一般很少注意到这个地方，因为我们一般直接通过leak report往下看内存情况。但是有些复杂问题，需要结合线程信息才行。通过table of contents -> system overview -> thread overview可以看到线程列表，每个线程retain的内存大小等。
 
-## Java 8 NMT 查看jvm native memory的利器。不过，我暂时还没有在实际问题中使用过这个工具。只是作为学习使用过，参考：
-Java内存之本地内存分析神器： NMT 和 pmap http://blog.csdn.net/jicahoo/article/details/50933469
+## Java 8 NMT 查看jvm native memory的利器。不过，我暂时还没有在实际问题中使用过NTM这个工具。只是作为学习使用。
+参考：[Java内存之本地内存分析神器： NMT 和 pmap](http://blog.csdn.net/jicahoo/article/details/50933469) 
+
 ## 线上排查的工具，可以作为平时开发测试时随手使用的工具，如visualvm等
 
