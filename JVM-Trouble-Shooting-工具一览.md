@@ -33,6 +33,10 @@ jstack pid
 ## 操作系统自带的命令，如top, ps等
 
 * top可以查看操作系统负载,按照使资源(cpu, memory)使用情况给进程配徐。 TODO : 给出系统负载的那个解释
+the top, and uptime will show the load in the past 1, 5, 15 minutes
+Normally, each cpu core should be <3 load.
+note: the load means the average process number in execution queue. A process is in execution queue, if it is not waiting IO, and it is not terminted(not waiting to be terminated), and not in wait API system call.
+
 * ps 通过组合各种参数，查看进程，或者内部线程(light weight process)的内部情况. TODO : 给出常用参数列表
 * pmap 这个命令可以查看进程(任何linux进程，不只jvm）的内存地址分配。有一些深入的内存问题，可能需要查看这个。TODO : 给出java NMT的分析与pmap的关系。
 * TODO 其他命令
