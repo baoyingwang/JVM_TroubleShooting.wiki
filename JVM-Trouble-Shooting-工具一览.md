@@ -1,8 +1,10 @@
 # 开始之前
 
 生产环境中，请确保设定一下JVM参数。其将极大有利于问题调查与恢复
-Always dump heap on OOM (https://github.com/baoyingwang/JVM_TroubleShooting/wiki/JVM-Options-Suggestions)
-Always print GC activities (https://github.com/baoyingwang/JVM_TroubleShooting/wiki/JVM-Options-Suggestions)
+* Always dump heap on OOM (https://github.com/baoyingwang/JVM_TroubleShooting/wiki/JVM-Options-Suggestions)
+* Always print GC activities (https://github.com/baoyingwang/JVM_TroubleShooting/wiki/JVM-Options-Suggestions)
+
+熟练掌握visualvm + MAT + jstack，其他的碰到具体问题再具体的研究，可以解决大部分问题。
 
 # 工具一览 - 不停服务排查
 
@@ -22,13 +24,22 @@ JVM启动时，如果加了这样的参数，就可以不停机使用visualvm直
 ## 各种jvm自带的命令，如jmap，jstack,jstat等
 
 jstack是非常实用/常用的命令。获取当前jvm的线程调用情况。
+```
 jstack pid
-我们经常使用它与ps命令结合起来调查那个线程使用的cpu更多一些（参考：https://github.com/baoyingwang/JVM_TroubleShooting/wiki/CPU---01_Java%E8%BF%9B%E7%A8%8B%E9%AB%98CPU%E4%BD%BF%E7%94%A8%E8%B0%83%E6%9F%A5%E6%96%B9%E6%B3%95%E7%AE%80%E4%BB%8B）
+```
+我们经常使用它与ps命令结合起来调查那个线程使用的cpu更多一些，参考：[CPU 01_Java进程高CPU使用调查方法简介](https://github.com/baoyingwang/JVM_TroubleShooting/wiki/CPU---01_Java%E8%BF%9B%E7%A8%8B%E9%AB%98CPU%E4%BD%BF%E7%94%A8%E8%B0%83%E6%9F%A5%E6%96%B9%E6%B3%95%E7%AE%80%E4%BB%8B)
 
-对于jmap与jstat， 一般来说，由于我们已经打开了GC activite，其信息已经非常丰富。所以，其他获取gc等活动的命令的重要性，不是那么大。
+jmap经常用来把heap dump下来用于线下排查
+```
+jmap -dump:format=b,file=YOUR_EXPECTED_HEAP_DUMP_FILE_NAME pid
+```
+
+对于jmap其他参数，以及jstat等， 由于GC activite信息(打开相关JVM Options)已经非常丰富, 这些命令的重要性就不那么大。
+```
 * jmap -heap pid 查看overview 
 * jstat -gc pid 查看gc
 更多查看官方文档
+```
 
 ## 操作系统自带的命令，如top, ps等
 
@@ -44,6 +55,21 @@ note: the load means the average process number in execution queue. A process is
 # 工具一览 - 线下排查
 
 ## MAT - 强大的heap解析工具，直接给出线程溢出报告。而且可以方便的查看heap中各个变量的值！同时支持查看线程信息。绝对是居家必备。
+掌握以下知识，对于日常问题调查很有帮助
+1. 通过查看leak report, 定位可能的问题点。这个比较直接，因其自动生成report。
+2. 对于怀疑的内存部分，通过incoming/outgoing reference, 来查看具体的内存对象的值，以及数量。理解
+3. 其支持查看java list(包括map）的所有元素的值(java collections -> extract list values). 因为很多内存问题都与list/map中元素过多有关。
+4. 掌握简单的OQL语言, 例如
+```
+e.g.
+SELECT toString(s.ab.value) 
+FROM com.xyz.DealRecord s 
+WHERE (toString(s.ab.value).length() >= 1000)  
+note: ab is a String field of DealRecord
+note: it will query all ab fields whose length > 1000
+```
+5. 知道如何查看线程列表。一般很少注意到这个地方，因为我们一般直接通过leak report往下看内存情况。但是有些复杂问题，需要结合线程信息才行。通过table of contents -> system overview -> thread overview可以看到线程列表，每个线程retain的内存大小等。
+
 ## Java 8 NMT 查看jvm native memory的利器。不过，我暂时还没有在实际问题中使用过这个工具。只是作为学习使用过，参考：
 Java内存之本地内存分析神器： NMT 和 pmap http://blog.csdn.net/jicahoo/article/details/50933469
 ## 线上排查的工具，可以作为平时开发测试时随手使用的工具，如visualvm等
