@@ -31,9 +31,9 @@ Here is detail how I did
 2. write a btrace script to print the loaded last line. See the script code example below.
 3. attach the btrace script to application and check console outpu. 
 
-During #3, i should see that the there is NO last line at all, since the statistics file was deleted unexpectedly. So, we should check why the file is deleted. Before I try it, my coleague updated me that he found the missing file issue. So, it is a false alarm on number change.
+During #3, i should see that the there is NO last line at all, since the statistics file was deleted unexpectedly. So, we should check why the file is deleted. Before I try it, my coleague updated me that he found the missing file issue. So, it is a false alarm on the number change.
 
-# Script Example(many examples at btrace-bin-1.3.9\samples)
+# Script Example(more examples at btrace-bin-1.3.9\samples)
 note: you cannot create new object by default. See trusted mode in below section if you expect to do that.
 ```
 package bybtrace;
@@ -50,51 +50,37 @@ import com.sun.btrace.annotations.ProbeMethodName;
 import com.sun.btrace.annotations.Return;
 import com.sun.btrace.annotations.Self;
 //in this example, it print all methods invokation of class StatsWriter.
-//@BTrace annotation tells that this is a BTrace program
+//BTrace annotation tells that this is a BTrace program
 @BTrace
-20
 public class FIXGWLastLineLoad {
-
-
- //
-
- @OnMethod(clazz = "com.txxxy.StatsWriter", method = "/.*/")
-
- public static void funcLog(@ProbeClassName String cn, @ProbeMethodName String mn, AnyType[] args)
-
-         throws InterruptedException {
-
-     // println is defined in BTraceUtils
-
-     // you can only call the static methods of BTraceUtils
-
-     print("baoying - class"+ cn +"enter "+ mn+", args:");
-
-     BTraceUtils.printArray(args);
-
-     println(".");
-
- }
+    @OnMethod(clazz = "com.txxxy.StatsWriter", method = "/.*/")
+    public static void funcLog(@ProbeClassName String cn, @ProbeMethodName String mn, AnyType[] args)
+        throws InterruptedException {
+        // println is defined in BTraceUtils
+        // you can only call the static methods of BTraceUtils
+        print("baoying - class"+ cn +"enter "+ mn+", args:");
+        BTraceUtils.printArray(args);
+        println(".");
+    }
+}
 ```
  
 See below section to attach this script to the target running jvm process.
 
-# How to attach btrace script to a running jvm process
+# How to attach btrace script file(java file, or compiled class) to a running jvm process
 
-1. prepare btrace script(see below example)
+1. prepare btrace script(see above example)
 2. copy the scripts(java, or compiled class) to the jvm box
 3. run btrace script
 3.1 set JAVA_HOME
-3.2 go to btrace bin dir
-3.3 run
-bash btrace pid script
+3.2 bin/btrace <pid> <script>
 note: the script is the java file, or class file uploaded. Class file is recommended because it will tell you more detail on failure.
-note: the script could be relative path, or absolute path. It is NOT on the classpaht, e.g. /export/home/baoying/btrace_scripts/bybtrace/LastLineLoad.class
+note: the script could be relative path, or absolute path. It is NOT required to follow the strict classpaht, e.g. /export/home/baoying/btrace_scripts/bybtrace/LastLineLoad.class
 
 # Tips
+
 ## Tip - easy to write the scritp with eclipse or intellij IDEA, after importing related jar
 
-I use eclipse - Oct 2017.
 ## Tip - for beginer or debuging phase, it is good idea to trace with verbose
 
 btrace -v pid script
