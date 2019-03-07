@@ -80,13 +80,15 @@ note: the script could be relative path, or absolute path. It is NOT required to
 # Tips
 
 ## Tip - easy to write the scritp with eclipse or intellij IDEA, after importing related jar
+I would suggest to add btrace to your test lib/dependency in your project, and prepare a BTraceSample.java at hand. Then easy use when required. E.g. update the BTraceSample.java to print the related lines, copy the BTraceSample.class to server, attach to the running jvm process. That is very easy.
+
+https://mvnrepository.com/artifact/com.sun.tools.btrace/btrace-client/1.2
 
 ## Tip - for beginer or debuging phase, it is good idea to trace with verbose
-
 btrace -v pid script
 you will find verbose output at both btrace side, and the target jvm side
 
-## Tip - for return as native type(e.g. long, int), you should NOT use @Return Object returnValue
+## Tip - @Return cannot carry native type(e.g. long, int). Below script has problem since getThreadCount return long.
 
 ```
     @OnMethod(clazz = "packagename.StatsWriter", method = "getThreadCount", location = @Location(Kind.RETURN))
