@@ -80,7 +80,7 @@ note: the script could be relative path, or absolute path. It is NOT required to
 # Tips
 
 ## Tip - easy to write the scritp with eclipse or intellij IDEA, after importing related jar
-I would suggest to add btrace to your test lib/dependency in your project, and prepare a BTraceSample.java at hand. Then easy use when required. E.g. update the BTraceSample.java to print the related lines, copy the BTraceSample.class to server, attach to the running jvm process. That is very easy.
+I would suggest to add btrace to your test lib/dependency in your project, and prepare a BTraceSample.java at hand. Then easy use when required. E.g. update the BTraceSample.java to print the related lines, copy the BTraceSample.class to server, attach to the running jvm process. That is very easy (since you can write more powerful script which depends on your source libraryies.
 
 https://mvnrepository.com/artifact/com.sun.tools.btrace/btrace-client/1.2
 
