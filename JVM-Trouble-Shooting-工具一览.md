@@ -29,10 +29,13 @@ jstack pid
 ```
 我们经常使用它与ps命令结合起来调查那个线程使用的cpu更多一些，参考：[CPU 01_Java进程高CPU使用调查方法简介](https://github.com/baoyingwang/JVM_TroubleShooting/wiki/CPU---01_Java%E8%BF%9B%E7%A8%8B%E9%AB%98CPU%E4%BD%BF%E7%94%A8%E8%B0%83%E6%9F%A5%E6%96%B9%E6%B3%95%E7%AE%80%E4%BB%8B)
 
+注意：如果机器上没有装jdk（也就没有jstack了），可以发送SIGQUIT信号到jvm，其就会打印thread dump（与jstack输出一样），而不会真的退出。（https://serverfault.com/questions/537635/does-kill-3-actually-terminate-a-java-process-or-just-generate-a-thread-dump）
+
 jmap经常用来把heap dump下来用于线下排查
 ```
 jmap -dump:format=b,file=YOUR_EXPECTED_HEAP_DUMP_FILE_NAME pid
 ```
+注意：如果机器没有安装jdk(也就没有jmap工具），则可以使用gcore把整个进程dump出来（gcore是通用工具，不是jvm工具; gcore -o filename <pid>），然后可以通过jmap工具读取gcore的输出文件.
 
 对于jmap其他参数，以及jstat等， 由于GC activite信息(打开相关JVM Options)已经非常丰富, 这些命令的重要性就不那么大。
 ```
@@ -40,6 +43,8 @@ jmap -dump:format=b,file=YOUR_EXPECTED_HEAP_DUMP_FILE_NAME pid
 * jstat -gc pid 查看gc
 更多查看官方文档
 ```
+
+
 
 ## 操作系统自带的命令，如top, ps等
 
@@ -79,4 +84,3 @@ note: it will query all ab fields whose length > 1000
 参考：[Java内存之本地内存分析神器： NMT 和 pmap](http://blog.csdn.net/jicahoo/article/details/50933469) 
 
 ## 线上排查的工具，可以作为平时开发测试时随手使用的工具，如visualvm等
-
