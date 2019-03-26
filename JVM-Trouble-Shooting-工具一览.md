@@ -26,16 +26,16 @@
 直接使用gcore [-o filename] pid  获取该coredump之后，可以线下使用jmap，jstack工具获取线程信息/heap信息等，继续分析。
 
 ## 一个进程的各种信息
-- 某进程所有相关描述符(fd) lsof -a -p pid 或者直接进入 /proc/<pid>/fd 查看（每个fd以一个文件的方式体现）
+- 某进程所有相关描述符(fd) lsof -a -p pid 或者直接进入 /proc/<pid>/fd 查看（每个fd以一个文件的方式体现）.note: 从lsof的结果中grep LISTEN可以知道这个进程在哪些端口监听。BTW：lsof -i :port 可以知道这个port被哪个进程监听（或者使用netstat -ltnp | grep -w ':80' )
 - 获取进程启动目录： pwdx pid , lsof -p pid | grep cwd, readlink -e /proc/<PID>/cwd refer: https://unix.stackexchange.com/questions/94357/find-out-current-working-directory-of-a-running-process
 - 获取进程的父（直至1）和子进程 pstree -s -p pid
 - 获取进程使用的cpu/memo使用情况 ps -eo pid,lwp,user,comm,pcpu,rss,size,%mem | grep "^[[:space:]]\+${process_id}[[:space:]]\+" ， 或者 ps -mfL pid 支持简单列出线程列表
 - 获取进程的各个轻进程/线程的cpu/memory等使用情况 ps -Leo pid,lwp,user,comm,pcpu --no-headers| grep "^[[:space:]]\+${process_id}[[:space:]]\+" 这个可以用来找到最繁忙的线程（根绝lwp id与jstack输出中的thread id做比较 - refer： KB [Lib - script - identify the busy thread of a java process] )
-- 
+- 进程的io usage ， 工具 iotop - 需要单独安装and need kernel >2.6.20 and Python 2.5 see https://www.cyberciti.biz/hardware/linux-iotop-simple-top-like-io-monitor/； 或者atop（也需要单独安装）
 
 ## 获取操作系统自身的各种信息
 - 运行状态， 直接使用top或者htop，查看load， 进程的cpu排名/memory排名等
-- io情况，使用iostat（refer： http://www.cnblogs.com/peida/archive/2012/12/28/2837345.html ） 或者vmstat
+- io情况，使用iostat（refer： http://www.cnblogs.com/peida/archive/2012/12/28/2837345.html ） 或者vmstat 
 - 
 
 
