@@ -20,7 +20,7 @@
 ## 获取heap dump
 - 使用jmap -dump:format=b,file=YOUR_EXPECTED_HEAP_DUMP_FILE_NAME <pid> 直接dump出来。限制：依赖于jdk 工具 jmap。
 - 使用jvisualvm界面直接dump。限制：一般无法直接访问生产环境
-- 使用gcore生成一个进程完整的coredump文件，使用jmap命令从这个文件（和相应的java binary）形成heap dump (jmap -dump:format=b,file=YOUR_EXPECTED_HEAP_DUMP_FILE_NAME JAVA_BINARY CORE_DUMP_FILE ).  限制：这个文件比较大（可能几个G甚至几十个G，不过可以压缩一些）。（好像）jvisualvm可以直接load这个core dump文件。jstack可以直接直接引用于这个core dump文件
+- 使用gcore生成一个进程完整的coredump文件，使用jmap命令从这个文件（和相应的java binary）形成heap dump (jmap -dump:format=b,file=YOUR_EXPECTED_HEAP_DUMP_FILE_NAME JAVA_BINARY CORE_DUMP_FILE ).  限制：这个文件比较大（可能几个G甚至几十个G，不过可以压缩一些）。（好像）jvisualvm可以直接load这个core dump文件。jstack可以直接直接引用于这个core dump文件。参考：https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/bugreports004.html 关于如何生成core dump。
 
 ## 生成进程core dump
 直接使用gcore [-o filename] pid  获取该coredump之后，可以线下使用jmap，jstack工具获取线程信息/heap信息等，继续分析。
