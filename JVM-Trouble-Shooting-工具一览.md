@@ -6,6 +6,18 @@
 
 熟练掌握visualvm + MAT + jstack，其他的碰到具体问题再具体的研究，可以解决大部分问题。
 
+# 细节功能维度
+
+## 获取线程信息（thread dump - 每个线程当时的运行状态）
+推荐：kill -3 不依赖于任何工具，直接打印到console；限制，only for linux/unix 
+推荐：jstack <pid> 简单直接。但是依赖于jdk。
+开发时还可以使用jvisualvm，顺便就看了，也比较简单。
+
+还有其他方式，如jmc, control+break on Windows, ThreadMXBean, APMTool - App Dynamics。本文 [7 个抓取 Java Thread Dumps 的方式](https://my.oschina.net/dabird/blog/691692) 介绍了7中方式（jstack, kill -3, jvisualvm, jmc, control+break on Windows, ThreadMXBean, APMTool - App Dynamics)
+
+
+
+
 # 工具一览 - 不停服务排查
 
 ## visualvm - 如果你打开了相关端口的话，可以远程链接
