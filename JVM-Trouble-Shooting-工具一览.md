@@ -9,12 +9,18 @@
 # 细节功能维度
 
 ## 获取线程信息（thread dump - 每个线程当时的运行状态）
-推荐：kill -3 不依赖于任何工具，直接打印到console；限制，only for linux/unix 
-推荐：jstack <pid> 简单直接。但是依赖于jdk。
-开发时还可以使用jvisualvm，顺便就看了，也比较简单。
+- 推荐：kill -3 <pid> 不依赖于任何工具，直接打印到console；限制，only for linux/unix 
+- 推荐：jstack <pid> 简单直接。但是依赖于jdk。refer： https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/tooldescr016.html
+- 生成core dump文件，然后jstack $JAVA_HOME/bin/java core。
+- 开发时还可以使用jvisualvm，顺便就看了，也比较简单。
+- 还有其他方式，如jmc, control+break on Windows, ThreadMXBean, APMTool - App Dynamics。本文 [7 个抓取 Java Thread Dumps 的方式](https://my.oschina.net/dabird/blog/691692) 介绍了7中方式（jstack, kill -3, jvisualvm, jmc, control+break on Windows, ThreadMXBean, APMTool - App Dynamics)
 
-还有其他方式，如jmc, control+break on Windows, ThreadMXBean, APMTool - App Dynamics。本文 [7 个抓取 Java Thread Dumps 的方式](https://my.oschina.net/dabird/blog/691692) 介绍了7中方式（jstack, kill -3, jvisualvm, jmc, control+break on Windows, ThreadMXBean, APMTool - App Dynamics)
+- note: 3 - SIGQUIT, jvm不会退出。参见https://hllvm-group.iteye.com/group/topic/39570介绍的jvm内部如何实现（在dk7u/jdk7u/hotspot/file/tip/src/share/vm/runtime/os.cpp中定义了对这个信号的处理）
 
+## 获取heap dump
+- 使用jmap -dump:format=b,file=YOUR_EXPECTED_HEAP_DUMP_FILE_NAME <pid> 直接dump出来。限制：依赖于jdk 工具 jmap。
+- 使用jvisualvm界面直接dump。限制：一般无法直接访问生产环境
+- 使用gcore生成一个进程完整的coredump文件，使用jmap命令从这个文件（和相应的java binary）形成heap dump (jmap -dump:format=b,file=YOUR_EXPECTED_HEAP_DUMP_FILE_NAME JAVA_BINARY CORE_DUMP_FILE ).  限制：这个文件比较大（可能几个G甚至几十个G，不过可以压缩一些）。（好像）jvisualvm可以直接load这个core dump文件。jstack可以直接直接引用于这个core dump文件
 
 
 
