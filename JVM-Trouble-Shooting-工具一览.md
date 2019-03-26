@@ -22,6 +22,22 @@
 - 使用jvisualvm界面直接dump。限制：一般无法直接访问生产环境
 - 使用gcore生成一个进程完整的coredump文件，使用jmap命令从这个文件（和相应的java binary）形成heap dump (jmap -dump:format=b,file=YOUR_EXPECTED_HEAP_DUMP_FILE_NAME JAVA_BINARY CORE_DUMP_FILE ).  限制：这个文件比较大（可能几个G甚至几十个G，不过可以压缩一些）。（好像）jvisualvm可以直接load这个core dump文件。jstack可以直接直接引用于这个core dump文件
 
+## 生成进程core dump
+直接使用gcore [-o filename] pid  获取该coredump之后，可以线下使用jmap，jstack工具获取线程信息/heap信息等，继续分析。
+
+## 一个进程的各种信息
+- 某进程所有相关描述符(fd) lsof -a -p pid 或者直接进入 /proc/<pid>/fd 查看（每个fd以一个文件的方式体现）
+- 获取进程启动目录： pwdx pid , lsof -p pid | grep cwd, readlink -e /proc/<PID>/cwd refer: https://unix.stackexchange.com/questions/94357/find-out-current-working-directory-of-a-running-process
+- 获取进程的父（直至1）和子进程 pstree -s -p pid
+- 获取进程使用的cpu/memo使用情况 ps -eo pid,lwp,user,comm,pcpu,rss,size,%mem | grep "^[[:space:]]\+${process_id}[[:space:]]\+" ， 或者 ps -mfL pid 支持简单列出线程列表
+- 获取进程的各个轻进程/线程的cpu/memory等使用情况 ps -Leo pid,lwp,user,comm,pcpu --no-headers| grep "^[[:space:]]\+${process_id}[[:space:]]\+" 这个可以用来找到最繁忙的线程（根绝lwp id与jstack输出中的thread id做比较 - refer： KB [Lib - script - identify the busy thread of a java process] )
+- 
+
+## 获取操作系统自身的各种信息
+- 运行状态， 直接使用top或者htop，查看load， 进程的cpu排名/memory排名等
+- io情况，使用iostat（refer： http://www.cnblogs.com/peida/archive/2012/12/28/2837345.html ） 或者vmstat
+- 
+
 
 
 # 工具一览 - 不停服务排查
