@@ -72,10 +72,10 @@ See below section to attach this script to the target running jvm process.
 1. prepare btrace script(see above example)
 2. copy the scripts(java, or compiled class) to the jvm box
 3. run btrace script
-3.1 set JAVA_HOME
-3.2 bin/btrace <pid> <script>
-note: the script is the java file, or class file uploaded. Class file is recommended because it will tell you more detail on failure.
-note: the script could be relative path, or absolute path. It is NOT required to follow the strict classpaht, e.g. /export/home/baoying/btrace_scripts/bybtrace/LastLineLoad.class
+* set JAVA_HOME
+* bin/btrace <pid> <script>
+  * note: the script is the java file, or class file uploaded. Class file is recommended because it will tell you more detail on failure.
+  * note: the script could be relative path, or absolute path. It is NOT required to follow the strict classpaht, e.g. /export/home/baoying/btrace_scripts/bybtrace/LastLineLoad.class
 
 # Tips
 
