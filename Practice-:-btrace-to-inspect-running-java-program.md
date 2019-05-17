@@ -121,6 +121,9 @@ Exception Details:
     0000000: b800 1bb6 0022 5c40 1fb8 012f ad
 ```
 
+# Tip - Access is denied on windows
+start the command windows with administrator
+
 # Appendix - btrace parameters
 
 ```
