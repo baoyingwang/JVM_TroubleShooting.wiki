@@ -1,4 +1,6 @@
 # Introduction
+moved to wiznote 20200307
+
 what's btrace? It is something like DTrace, but only for java. 
 home page：https://github.com/btraceio/btrace/wiki
 ```
