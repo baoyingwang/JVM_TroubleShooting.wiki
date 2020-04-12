@@ -1,3 +1,5 @@
+# WARNING - 本文已经move到https://baoyingwang.github.io/JVM_TroubleShooting/md/Java/TroubleShooting/JavaTroubleShooting_101.html
+
 # 开始之前
 
 生产环境中，请确保设定一下JVM参数。其将极大有利于问题调查与恢复
